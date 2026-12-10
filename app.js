@@ -1123,7 +1123,7 @@
             <p class="game-desc">${g.detailBody}</p>
 
             <div class="game-actions">
-              <a class="primary-cta" href="mailto:contato@licurigames.com?subject=${encodeURIComponent(g.title + " - Licuri Games")}">
+              <a class="primary-cta" href="mailto:licurigames@gmail.com?subject=${encodeURIComponent(g.title + " - Licuri Games")}">
                 <span>${t.followGame}</span>
                 <span aria-hidden="true">→</span>
               </a>
@@ -1205,7 +1205,7 @@
                 <span>${a.ctaGames}</span>
                 <span aria-hidden="true">→</span>
               </button>
-              <a class="secondary-cta" href="mailto:contato@licurigames.com">${a.ctaContact}</a>
+              <a class="secondary-cta" href="mailto:licurigames@gmail.com">${a.ctaContact}</a>
             </div>
           </div>
 
@@ -1292,7 +1292,7 @@
 
           <section class="doc-section">
             <h2>6. Your Rights &amp; Data Deletion</h2>
-            <p>Under LGPD, GDPR, and applicable privacy laws, you may request access, correction, or complete deletion of any data linked to your gameplay account or support correspondence at <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">contato@licurigames.com</a>.</p>
+            <p>Under LGPD, GDPR, and applicable privacy laws, you may request access, correction, or complete deletion of any data linked to your gameplay account or support correspondence at <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">licurigames@gmail.com</a>.</p>
           </section>
         </article>
       `;
@@ -1345,7 +1345,7 @@
 
         <section class="doc-section">
           <h2>6. Seus direitos e exclusão de dados</h2>
-          <p>Em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) e o GDPR, você pode solicitar acesso, correção ou exclusão de qualquer dado associado à sua conta ou mensagens enviadas à Licuri Games escrevendo para <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">contato@licurigames.com</a>.</p>
+          <p>Em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) e o GDPR, você pode solicitar acesso, correção ou exclusão de qualquer dado associado à sua conta ou mensagens enviadas à Licuri Games escrevendo para <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">licurigames@gmail.com</a>.</p>
         </section>
       </article>
     `;
@@ -1362,7 +1362,7 @@
           <p class="doc-updated">Direct support from the people who build the games.</p>
 
           <div class="doc-callout">
-            <strong>Support email:</strong> <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">contato@licurigames.com</a><br />
+            <strong>Support email:</strong> <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">licurigames@gmail.com</a><br />
             To help us solve it faster, please include the <strong>game title</strong> (Embarque, Dominó Baiano, or elect), your <strong>device model</strong>, and what happened.
           </div>
 
@@ -1378,7 +1378,7 @@
 
           <section class="doc-section">
             <h2>Account &amp; data deletion</h2>
-            <p>See our <button type="button" data-nav="privacidade" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">Privacy Policy</button> or email <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">contato@licurigames.com</a> with the subject "Data deletion".</p>
+            <p>See our <button type="button" data-nav="privacidade" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">Privacy Policy</button> or email <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">licurigames@gmail.com</a> with the subject "Data deletion".</p>
           </section>
         </article>
       `;
@@ -1392,7 +1392,7 @@
         <p class="doc-updated">Atendimento direto com quem faz os jogos.</p>
 
         <div class="doc-callout">
-          <strong>E-mail de suporte:</strong> <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">contato@licurigames.com</a><br />
+          <strong>E-mail de suporte:</strong> <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">licurigames@gmail.com</a><br />
           Para agilizar, informe o <strong>nome do jogo</strong> (Embarque, Dominó Baiano ou elect), o <strong>modelo do aparelho</strong> e o que aconteceu.
         </div>
 
@@ -1408,7 +1408,7 @@
 
         <section class="doc-section">
           <h2>Exclusão de conta ou dados</h2>
-          <p>Consulte nossa <button type="button" data-nav="privacidade" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">Política de Privacidade</button> ou envie um e-mail para <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">contato@licurigames.com</a> com o assunto "Exclusão de dados".</p>
+          <p>Consulte nossa <button type="button" data-nav="privacidade" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">Política de Privacidade</button> ou envie um e-mail para <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">licurigames@gmail.com</a> com o assunto "Exclusão de dados".</p>
         </section>
       </article>
     `;
