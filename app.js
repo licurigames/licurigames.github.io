@@ -131,7 +131,7 @@
   const EMBLEMS = {
     home: logoASvg(true),
     sobre: logoASvg(true),
-    embarque: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    gatejam: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <rect x="12" y="34" width="96" height="46" rx="18" fill="#FBF4E4"/>
       <rect x="24" y="46" width="20" height="16" rx="5" fill="#D98C2B"/>
       <rect x="50" y="46" width="20" height="16" rx="5" fill="#D98C2B"/>
@@ -204,7 +204,7 @@
 
   // --- Cartridge Sticker Mini Art ---
   const CART_ART = {
-    embarque: `<svg viewBox="0 0 90 50" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    gatejam: `<svg viewBox="0 0 90 50" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <rect x="8" y="10" width="74" height="28" rx="10" fill="#D98C2B"/>
       <path d="M18 14 H64" stroke="#FFF0BF" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
       <rect x="16" y="18" width="16" height="11" rx="3.5" fill="#FBF4E4"/>
@@ -263,29 +263,29 @@
       curtainPrivacy: "Privacidade",
       curtainSupport: "Suporte",
       carts: {
-        embarque: {
+        gatejam: {
           num: "01",
-          shortLabel: "EMBARK",
-          title: "Embark",
+          shortLabel: "GATE JAM",
+          title: "Gate Jam",
           meta: "Quebra-cabeça · Web, iOS e Android",
           platforms: "Web · App Store · Google Play",
-          playUrl: "https://embark.licurigames.com",
+          playUrl: "https://gatejam.licurigames.com",
           playCta: "Jogar agora",
-          desc: "O pátio está travado e a fila só cresce. Manobre os ônibus na ordem certa e embarque cada passageiro pela cor.",
-          cta: "Ver página do Embark",
-          route: "embarque",
-          hint: "Aperte [A] Laranja, [B] Verde ou clique nos ônibus",
+          desc: "O pátio está travado e a fila só cresce. Manobre os veículos na ordem certa e embarque cada passageiro pela cor.",
+          cta: "Ver página do Gate Jam",
+          route: "gatejam",
+          hint: "Aperte [A] Laranja, [B] Verde ou clique nos veículos",
           btnA: "Laranja",
           btnB: "Verde",
-          hudTitle: "EMBARK · DEMO",
+          hudTitle: "GATE JAM · DEMO",
           hudDone: "CONCLUÍDO ★",
           hudQueue: "FILA",
           lineAmber: "[A] Laranja",
           lineGreen: "[B] Verde",
           nextLabel: "Próximo →",
           allBoarded: "Todos embarcados! ★",
-          detailLead: "Um quebra-cabeça de lógica sobre organizar um pátio lotado de ônibus sem deixar a fila de passageiros travar.",
-          detailBody: "Cada fase coloca veículos bloqueando uns aos outros enquanto a fila embaixo espera para embarcar. O segredo está na ordem em que você libera cada ônibus: um movimento apressado entope o pátio; a sequência certa limpa tudo com facilidade.",
+          detailLead: "Um quebra-cabeça de lógica sobre organizar um pátio lotado de veículos sem deixar a fila de passageiros travar.",
+          detailBody: "Cada fase coloca veículos bloqueando uns aos outros enquanto a fila embaixo espera para embarcar. O segredo está na ordem em que você libera cada veículo: um movimento apressado entope o pátio; a sequência certa limpa tudo com facilidade.",
           specs: { genre: "Quebra-cabeça", players: "1 jogador", status: "Disponível na web" },
           points: [
             { title: "Lógica do começo ao fim", text: "Toda fase tem solução de verdade. Se o pátio travou, dá para repensar a ordem e virar o jogo." },
@@ -416,29 +416,29 @@
       curtainPrivacy: "Privacy Policy",
       curtainSupport: "Support",
       carts: {
-        embarque: {
+        gatejam: {
           num: "01",
-          shortLabel: "EMBARK",
-          title: "Embark",
+          shortLabel: "GATE JAM",
+          title: "Gate Jam",
           meta: "Puzzle · Web, iOS & Android",
           platforms: "Web · App Store · Google Play",
-          playUrl: "https://embark.licurigames.com",
+          playUrl: "https://gatejam.licurigames.com",
           playCta: "Play now",
-          desc: "The bus yard is jammed and the line keeps growing. Move buses out in the right order and board every passenger by color.",
-          cta: "Open Embark page",
-          route: "embarque",
-          hint: "Press [A] Orange, [B] Green, or click the buses directly",
+          desc: "The lot is jammed and the line keeps growing. Move vehicles out in the right order and board every passenger by color.",
+          cta: "Open Gate Jam page",
+          route: "gatejam",
+          hint: "Press [A] Orange, [B] Green, or click the vehicles directly",
           btnA: "Orange",
           btnB: "Green",
-          hudTitle: "EMBARK · DEMO",
+          hudTitle: "GATE JAM · DEMO",
           hudDone: "CLEARED ★",
           hudQueue: "QUEUE",
           lineAmber: "[A] Orange",
           lineGreen: "[B] Green",
           nextLabel: "Next →",
           allBoarded: "Everyone boarded! ★",
-          detailLead: "A clean logic puzzle about clearing a packed bus depot without jamming the passenger queue.",
-          detailBody: "Each level starts with buses blocking one another while colored passengers line up below. Picking the right order is everything: one rushed move locks the yard, while the right sequence clears the board effortlessly.",
+          detailLead: "A clean logic puzzle about clearing a packed parking lot without jamming the passenger queue.",
+          detailBody: "Each level starts with vehicles blocking one another while colored passengers line up at the gate. Picking the right order is everything: one rushed move locks the yard, while the right sequence clears the board effortlessly.",
           specs: { genre: "Puzzle", players: "1 player", status: "Playable on web" },
           points: [
             { title: "Pure logic", text: "Every level has a real solution. If the yard locks up, rethink the order and turn it around." },
@@ -542,7 +542,7 @@
   };
 
   const CART_STYLE = {
-    embarque: { plastic: "#D98C2B", dark: "#A86216", labelBg: "#FBF4E4", labelFg: "#2E231D" },
+    gatejam:  { plastic: "#D98C2B", dark: "#A86216", labelBg: "#FBF4E4", labelFg: "#2E231D" },
     domino:   { plastic: "#357D5D", dark: "#1E4D38", labelBg: "#FBF4E4", labelFg: "#2E231D" },
     elect:    { plastic: "#BE6F1D", dark: "#864A0E", labelBg: "#FBF4E4", labelFg: "#2E231D" },
     licuri:   { plastic: "#EBB138", dark: "#B47A14", labelBg: "#2E231D", labelFg: "#FBF4E4" }
@@ -551,17 +551,17 @@
   const ROUTE_THEME = {
     home:        { bg: "#2E6E52", emblem: "home" },
     sobre:       { bg: "#2E6E52", emblem: "sobre" },
-    embarque:    { bg: "#D98C2B", emblem: "embarque" },
+    gatejam:     { bg: "#D98C2B", emblem: "gatejam" },
     domino:      { bg: "#2E6E52", emblem: "domino" },
     elect:       { bg: "#BE6F1D", emblem: "elect" },
     privacidade: { bg: "#2E231D", emblem: "privacidade" },
     suporte:     { bg: "#2E6E52", emblem: "suporte" }
   };
 
-  const CART_ORDER = ["embarque", "domino", "elect", "licuri"];
-  const GAME_ROUTES = ["embarque", "domino", "elect"];
+  const CART_ORDER = ["gatejam", "domino", "elect", "licuri"];
+  const GAME_ROUTES = ["gatejam", "domino", "elect"];
 
-  function freshEmbarque() {
+  function freshGateJam() {
     const queue = ["amber", "green", "amber", "green", "amber"];
     for (let i = queue.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -606,19 +606,19 @@
     if (raw === "sobre" || raw === "about") return "sobre";
     if (raw === "privacidade" || raw === "privacy") return "privacidade";
     if (raw === "suporte" || raw === "support") return "suporte";
-    if (raw === "embark") return "embarque";
-    if (raw === "embarque" || raw === "domino" || raw === "elect") return raw;
+    if (raw === "gate-jam") return "gatejam";
+    if (raw === "gatejam" || raw === "domino" || raw === "elect") return raw;
     return "home";
   }
 
   const state = {
     lang: detectInitialLang(),
     route: parseRouteFromHash(),
-    cart: "embarque",
+    cart: "gatejam",
     seating: false,
     chimePulse: false,
     transitioning: false,
-    embarque: freshEmbarque(),
+    gatejam: freshGateJam(),
     domino: freshDomino(),
     elect: freshElect()
   };
@@ -709,10 +709,10 @@
   }
 
   // --- Mini-game Actions ---
-  function playEmbarque(color) {
-    const g = state.embarque;
+  function playGateJam(color) {
+    const g = state.gatejam;
     if (g.won) {
-      state.embarque = freshEmbarque();
+      state.gatejam = freshGateJam();
       playSfx("cart");
       render(false);
       return;
@@ -793,8 +793,8 @@
 
   function triggerButtonA() {
     flashControl("hw-a");
-    if (state.cart === "embarque") {
-      playEmbarque("amber");
+    if (state.cart === "gatejam") {
+      playGateJam("amber");
     } else if (state.cart === "domino") {
       const openEnd = state.domino.chain[state.domino.chain.length - 1][1];
       const idx = state.domino.hand.findIndex(t => t[0] === openEnd || t[1] === openEnd);
@@ -815,8 +815,8 @@
 
   function triggerButtonB() {
     flashControl("hw-b");
-    if (state.cart === "embarque") {
-      playEmbarque("green");
+    if (state.cart === "gatejam") {
+      playGateJam("green");
     } else if (state.cart === "domino") {
       state.domino = freshDomino();
       playSfx("cart");
@@ -858,8 +858,8 @@
   function renderScreen(t, gameId) {
     const c = t.carts[gameId];
 
-    if (gameId === "embarque") {
-      const g = state.embarque;
+    if (gameId === "gatejam") {
+      const g = state.gatejam;
       return `
         <div class="screen-content mini-wrap" style="background:#FBF4E4; color:#2E231D;">
           <div class="mini-hud">
@@ -1272,7 +1272,7 @@
           <button type="button" class="back-pill" data-nav="home">${t.backConsole}</button>
           <div class="doc-eyebrow" style="margin-top:16px;">Legal Document · App Store &amp; Google Play</div>
           <h1 class="doc-title">Privacy Policy</h1>
-          <p class="doc-updated">Last updated: December 9, 2026</p>
+          <p class="doc-updated">Last updated: December 10, 2026</p>
 
           <div class="doc-callout">
             <strong>Plain-English summary:</strong> We respect your privacy. <strong>Licuri Games</strong> does not sell your personal data, does not perform invasive cross-app tracking, and only processes the technical minimum required to keep our games running cleanly.
@@ -1280,7 +1280,7 @@
 
           <section class="doc-section">
             <h2>1. Scope</h2>
-            <p>This Privacy Policy applies to <strong>licurigames.com</strong> (including subdomains such as <strong>embark.licurigames.com</strong>) and games published by <strong>Licuri Games</strong> on the web, desktop, the Apple App Store, Google Play, and other platforms, including <em>Embark</em> (<code>com.licurigames.embark</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>), and future titles.</p>
+            <p>This Privacy Policy applies to <strong>licurigames.com</strong> (including subdomains such as <strong>gatejam.licurigames.com</strong>) and games published by <strong>Licuri Games</strong> on the web, desktop, the Apple App Store, Google Play, and other platforms, including <em>Gate Jam</em> (<code>com.licurigames.gatejam</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>), and future titles.</p>
           </section>
 
           <section class="doc-section">
@@ -1334,7 +1334,7 @@
 
         <section class="doc-section">
           <h2>1. Escopo</h2>
-          <p>Esta Política de Privacidade se aplica ao site <strong>licurigames.com</strong> (incluindo subdomínios como <strong>embark.licurigames.com</strong>) e aos jogos publicados pela <strong>Licuri Games</strong> na web, Apple App Store, Google Play e demais plataformas digitais, incluindo <em>Embark</em> (<code>com.licurigames.embark</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>) e futuros títulos do estúdio.</p>
+          <p>Esta Política de Privacidade se aplica ao site <strong>licurigames.com</strong> (incluindo subdomínios como <strong>gatejam.licurigames.com</strong>) e aos jogos publicados pela <strong>Licuri Games</strong> na web, Apple App Store, Google Play e demais plataformas digitais, incluindo <em>Gate Jam</em> (<code>com.licurigames.gatejam</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>) e futuros títulos do estúdio.</p>
         </section>
 
         <section class="doc-section">
@@ -1387,7 +1387,7 @@
 
           <div class="doc-callout">
             <strong>Support email:</strong> <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">licurigames@gmail.com</a><br />
-            To help us solve it faster, please include the <strong>game title</strong> (Embark, Dominó Baiano, or elect), your <strong>device model</strong>, and what happened.
+            To help us solve it faster, please include the <strong>game title</strong> (Gate Jam, Dominó Baiano, or elect), your <strong>device model</strong>, and what happened.
           </div>
 
           <section class="doc-section">
@@ -1417,7 +1417,7 @@
 
         <div class="doc-callout">
           <strong>E-mail de suporte:</strong> <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">licurigames@gmail.com</a><br />
-          Para agilizar, informe o <strong>nome do jogo</strong> (Embark, Dominó Baiano ou elect), o <strong>modelo do aparelho</strong> e o que aconteceu.
+          Para agilizar, informe o <strong>nome do jogo</strong> (Gate Jam, Dominó Baiano ou elect), o <strong>modelo do aparelho</strong> e o que aconteceu.
         </div>
 
         <section class="doc-section">
@@ -1520,7 +1520,7 @@
     if (btnB) btnB.addEventListener("click", triggerButtonB);
 
     document.querySelectorAll("[data-bus]").forEach(btn => {
-      btn.addEventListener("click", () => playEmbarque(btn.dataset.bus));
+      btn.addEventListener("click", () => playGateJam(btn.dataset.bus));
     });
     document.querySelectorAll("[data-dom]").forEach(btn => {
       btn.addEventListener("click", () => playDomino(Number(btn.dataset.dom)));
@@ -1533,7 +1533,7 @@
     if (replay) {
       replay.addEventListener("click", () => {
         const activeGame = GAME_ROUTES.includes(state.route) ? state.route : state.cart;
-        if (activeGame === "embarque") state.embarque = freshEmbarque();
+        if (activeGame === "gatejam") state.gatejam = freshGateJam();
         else if (activeGame === "domino") state.domino = freshDomino();
         else if (activeGame === "elect") state.elect = freshElect();
         playSfx("cart");
