@@ -265,17 +265,19 @@
       carts: {
         embarque: {
           num: "01",
-          shortLabel: "EMBARQUE",
-          title: "Embarque",
-          meta: "Quebra-cabeça · iOS e Android",
-          platforms: "App Store · Google Play",
+          shortLabel: "EMBARK",
+          title: "Embark",
+          meta: "Quebra-cabeça · Web, iOS e Android",
+          platforms: "Web · App Store · Google Play",
+          playUrl: "https://embark.licurigames.com",
+          playCta: "Jogar agora",
           desc: "O pátio está travado e a fila só cresce. Manobre os ônibus na ordem certa e embarque cada passageiro pela cor.",
-          cta: "Ver página do Embarque",
+          cta: "Ver página do Embark",
           route: "embarque",
           hint: "Aperte [A] Laranja, [B] Verde ou clique nos ônibus",
           btnA: "Laranja",
           btnB: "Verde",
-          hudTitle: "EMBARQUE · DEMO",
+          hudTitle: "EMBARK · DEMO",
           hudDone: "CONCLUÍDO ★",
           hudQueue: "FILA",
           lineAmber: "[A] Laranja",
@@ -284,7 +286,7 @@
           allBoarded: "Todos embarcados! ★",
           detailLead: "Um quebra-cabeça de lógica sobre organizar um pátio lotado de ônibus sem deixar a fila de passageiros travar.",
           detailBody: "Cada fase coloca veículos bloqueando uns aos outros enquanto a fila embaixo espera para embarcar. O segredo está na ordem em que você libera cada ônibus: um movimento apressado entope o pátio; a sequência certa limpa tudo com facilidade.",
-          specs: { genre: "Quebra-cabeça", players: "1 jogador", status: "Em produção" },
+          specs: { genre: "Quebra-cabeça", players: "1 jogador", status: "Disponível na web" },
           points: [
             { title: "Lógica do começo ao fim", text: "Toda fase tem solução de verdade. Se o pátio travou, dá para repensar a ordem e virar o jogo." },
             { title: "No seu ritmo", text: "Sem cronômetro apressando sua cabeça. Funciona para jogar uma fase rápida ou emendar várias seguidas." },
@@ -416,17 +418,19 @@
       carts: {
         embarque: {
           num: "01",
-          shortLabel: "EMBARQUE",
-          title: "Embarque",
-          meta: "Puzzle · iOS & Android",
-          platforms: "App Store · Google Play",
+          shortLabel: "EMBARK",
+          title: "Embark",
+          meta: "Puzzle · Web, iOS & Android",
+          platforms: "Web · App Store · Google Play",
+          playUrl: "https://embark.licurigames.com",
+          playCta: "Play now",
           desc: "The bus yard is jammed and the line keeps growing. Move buses out in the right order and board every passenger by color.",
-          cta: "Open Embarque page",
+          cta: "Open Embark page",
           route: "embarque",
           hint: "Press [A] Orange, [B] Green, or click the buses directly",
           btnA: "Orange",
           btnB: "Green",
-          hudTitle: "EMBARQUE · DEMO",
+          hudTitle: "EMBARK · DEMO",
           hudDone: "CLEARED ★",
           hudQueue: "QUEUE",
           lineAmber: "[A] Orange",
@@ -435,7 +439,7 @@
           allBoarded: "Everyone boarded! ★",
           detailLead: "A clean logic puzzle about clearing a packed bus depot without jamming the passenger queue.",
           detailBody: "Each level starts with buses blocking one another while colored passengers line up below. Picking the right order is everything: one rushed move locks the yard, while the right sequence clears the board effortlessly.",
-          specs: { genre: "Puzzle", players: "1 player", status: "In production" },
+          specs: { genre: "Puzzle", players: "1 player", status: "Playable on web" },
           points: [
             { title: "Pure logic", text: "Every level has a real solution. If the yard locks up, rethink the order and turn it around." },
             { title: "Play at your pace", text: "No ticking clock stressing you out. Great for one quick puzzle in line or ten in a row." },
@@ -602,6 +606,7 @@
     if (raw === "sobre" || raw === "about") return "sobre";
     if (raw === "privacidade" || raw === "privacy") return "privacidade";
     if (raw === "suporte" || raw === "support") return "suporte";
+    if (raw === "embark") return "embarque";
     if (raw === "embarque" || raw === "domino" || raw === "elect") return raw;
     return "home";
   }
@@ -1060,10 +1065,20 @@
             <h1 class="game-title">${cur.title}</h1>
             <p class="game-desc">${cur.desc}</p>
             <div class="game-actions">
-              <button type="button" class="primary-cta" data-nav="${cur.route}">
-                <span>${cur.cta}</span>
-                <span aria-hidden="true">→</span>
-              </button>
+              ${cur.playUrl ? `
+                <a class="primary-cta" href="${cur.playUrl}" target="_blank" rel="noopener">
+                  <span>${cur.playCta}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <button type="button" class="secondary-cta" data-nav="${cur.route}">
+                  <span>${cur.cta}</span>
+                </button>
+              ` : `
+                <button type="button" class="primary-cta" data-nav="${cur.route}">
+                  <span>${cur.cta}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              `}
               <span class="store-note">${cur.platforms || t.storesSoon}</span>
             </div>
           </div>
@@ -1123,10 +1138,17 @@
             <p class="game-desc">${g.detailBody}</p>
 
             <div class="game-actions">
-              <a class="primary-cta" href="mailto:licurigames@gmail.com?subject=${encodeURIComponent(g.title + " - Licuri Games")}">
-                <span>${t.followGame}</span>
-                <span aria-hidden="true">→</span>
-              </a>
+              ${g.playUrl ? `
+                <a class="primary-cta" href="${g.playUrl}" target="_blank" rel="noopener">
+                  <span>${g.playCta}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              ` : `
+                <a class="primary-cta" href="mailto:licurigames@gmail.com?subject=${encodeURIComponent(g.title + " - Licuri Games")}">
+                  <span>${t.followGame}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              `}
               <span class="store-note">${g.platforms || t.storesSoon}</span>
             </div>
 
@@ -1258,7 +1280,7 @@
 
           <section class="doc-section">
             <h2>1. Scope</h2>
-            <p>This Privacy Policy applies to <strong>licurigames.com</strong> and games published by <strong>Licuri Games</strong> on desktop, the Apple App Store, Google Play, and other platforms, including <em>Embarque</em> (<code>com.licurigames.embarque</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>), and future titles.</p>
+            <p>This Privacy Policy applies to <strong>licurigames.com</strong> (including subdomains such as <strong>embark.licurigames.com</strong>) and games published by <strong>Licuri Games</strong> on the web, desktop, the Apple App Store, Google Play, and other platforms, including <em>Embark</em> (<code>com.licurigames.embark</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>), and future titles.</p>
           </section>
 
           <section class="doc-section">
@@ -1281,7 +1303,8 @@
           </section>
 
           <section class="doc-section">
-            <h2>4. Platform Services</h2>
+            <h2>4. Advertising &amp; Platform Services</h2>
+            <p>Our free-to-play titles may display ads served by <strong>Google AdSense</strong> (including H5 Games Ads on the web) and <strong>Google AdMob</strong> (on mobile apps). Google and its advertising partners may use cookies or device advertising identifiers to serve personalized or non-personalized ads, measure performance, and prevent fraud, subject to applicable user consent (LGPD, GDPR, and iOS ATT). Learn more at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">policies.google.com/technologies/partner-sites</a> and manage ad preferences at <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">adssettings.google.com</a>.</p>
             <p>When a game integrates Apple services (App Store / Game Center), Google services (Google Play Games / Billing), or multiplayer server hosting, payment and platform authentication processing are governed by those providers' respective privacy policies.</p>
           </section>
 
@@ -1303,7 +1326,7 @@
         <button type="button" class="back-pill" data-nav="home">${t.backConsole}</button>
         <div class="doc-eyebrow" style="margin-top:16px;">Documento Legal · LGPD &amp; Plataformas</div>
         <h1 class="doc-title">Política de Privacidade</h1>
-        <p class="doc-updated">Última atualização: 09 de dezembro de 2026</p>
+        <p class="doc-updated">Última atualização: 10 de dezembro de 2026</p>
 
         <div class="doc-callout">
           <strong>Resumo direto:</strong> Nós respeitamos a sua privacidade. A <strong>Licuri Games</strong> não vende seus dados pessoais, não faz rastreamento invasivo entre aplicativos e coleta apenas o mínimo técnico necessário para que nossos jogos funcionem bem.
@@ -1311,7 +1334,7 @@
 
         <section class="doc-section">
           <h2>1. Escopo</h2>
-          <p>Esta Política de Privacidade se aplica ao site <strong>licurigames.com</strong> e aos jogos publicados pela <strong>Licuri Games</strong> na Apple App Store, Google Play e demais plataformas digitais, incluindo <em>Embarque</em> (<code>com.licurigames.embarque</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>) e futuros títulos do estúdio.</p>
+          <p>Esta Política de Privacidade se aplica ao site <strong>licurigames.com</strong> (incluindo subdomínios como <strong>embark.licurigames.com</strong>) e aos jogos publicados pela <strong>Licuri Games</strong> na web, Apple App Store, Google Play e demais plataformas digitais, incluindo <em>Embark</em> (<code>com.licurigames.embark</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>) e futuros títulos do estúdio.</p>
         </section>
 
         <section class="doc-section">
@@ -1334,7 +1357,8 @@
         </section>
 
         <section class="doc-section">
-          <h2>4. Serviços de terceiros e lojas</h2>
+          <h2>4. Anúncios, serviços de terceiros e lojas</h2>
+          <p>Nossos jogos gratuitos podem exibir anúncios fornecidos pelo <strong>Google AdSense</strong> (incluindo H5 Games Ads na web) e pelo <strong>Google AdMob</strong> (nos aplicativos móveis). O Google e seus parceiros podem usar cookies ou identificadores de publicidade do dispositivo para exibir anúncios personalizados ou não personalizados, medir desempenho e prevenir fraudes, respeitando o consentimento aplicável (LGPD, GDPR e ATT). Saiba mais em <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">policies.google.com/technologies/partner-sites</a> e gerencie preferências em <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">adssettings.google.com</a>.</p>
           <p>Caso algum título utilize serviços de plataforma da Apple (App Store / Game Center), Google (Google Play Services / Google Play Billing) ou infraestrutura de servidor para partidas online, o tratamento técnico de pagamentos ou autenticação segue também as políticas de privacidade dos respectivos provedores.</p>
         </section>
 
@@ -1363,7 +1387,7 @@
 
           <div class="doc-callout">
             <strong>Support email:</strong> <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">licurigames@gmail.com</a><br />
-            To help us solve it faster, please include the <strong>game title</strong> (Embarque, Dominó Baiano, or elect), your <strong>device model</strong>, and what happened.
+            To help us solve it faster, please include the <strong>game title</strong> (Embark, Dominó Baiano, or elect), your <strong>device model</strong>, and what happened.
           </div>
 
           <section class="doc-section">
@@ -1393,7 +1417,7 @@
 
         <div class="doc-callout">
           <strong>E-mail de suporte:</strong> <a href="mailto:licurigames@gmail.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">licurigames@gmail.com</a><br />
-          Para agilizar, informe o <strong>nome do jogo</strong> (Embarque, Dominó Baiano ou elect), o <strong>modelo do aparelho</strong> e o que aconteceu.
+          Para agilizar, informe o <strong>nome do jogo</strong> (Embark, Dominó Baiano ou elect), o <strong>modelo do aparelho</strong> e o que aconteceu.
         </div>
 
         <section class="doc-section">
