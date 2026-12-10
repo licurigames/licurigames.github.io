@@ -26,8 +26,10 @@
       </a>
 
       <nav class="header-nav" aria-label="Navegação principal">
-        <a href="./index.html" class="nav-hide-mobile" id="nav-home">Início</a>
-        <a href="./suporte.html" class="nav-hide-mobile" id="nav-support">Suporte</a>
+        <a href="./index.html" class="nav-hide-mobile" id="nav-home">Jogos</a>
+        <a href="./index.html#/sobre" class="nav-hide-mobile" id="nav-about">Sobre</a>
+        <a href="./privacidade.html" class="nav-hide-mobile nav-active" id="nav-privacy">Privacidade</a>
+        <a href="./index.html#/suporte" class="nav-hide-mobile" id="nav-support">Suporte</a>
         <div class="lang-toggle" role="group" aria-label="Idioma">
           <button type="button" data-lang="pt" class="active">PT</button>
           <span aria-hidden="true">/</span>
@@ -40,7 +42,7 @@
       <!-- PORTUGUESE -->
       <article id="doc-pt">
         <a href="./index.html" class="back-link">← Voltar para Licuri Games</a>
-        <div class="doc-eyebrow">Documento Legal · LGPD &amp; Lojas Mobile</div>
+        <div class="doc-eyebrow">Documento Legal · LGPD &amp; Plataformas</div>
         <h1 class="doc-title">Política de Privacidade</h1>
         <p class="doc-updated">Última atualização: 09 de dezembro de 2026</p>
 
@@ -84,7 +86,7 @@
 
         <section class="doc-section">
           <h2>6. Seus direitos e exclusão de dados</h2>
-          <p>Em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018) e o GDPR, você pode solicitar acesso, correção ou exclusão de qualquer dado associado à sua conta ou mensagens enviadas à Licuri Games.</p>
+          <p>Em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) e o GDPR, você pode solicitar acesso, correção ou exclusão de qualquer dado associado à sua conta ou mensagens enviadas à Licuri Games.</p>
           <p>Para solicitar exclusão de dados ou tirar dúvidas, envie um e-mail para <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">contato@licurigames.com</a>.</p>
         </section>
 
@@ -107,7 +109,7 @@
 
         <section class="doc-section">
           <h2>1. Scope</h2>
-          <p>This Privacy Policy applies to <strong>licurigames.com</strong> and mobile games published by <strong>Licuri Games</strong> on the Apple App Store, Google Play, and other platforms, including <em>Embarque</em> (<code>com.licurigames.embarque</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>), and future titles.</p>
+          <p>This Privacy Policy applies to <strong>licurigames.com</strong> and games published by <strong>Licuri Games</strong> on desktop, the Apple App Store, Google Play, and other platforms, including <em>Embarque</em> (<code>com.licurigames.embarque</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>), and future titles.</p>
         </section>
 
         <section class="doc-section">
@@ -175,16 +177,19 @@
         document.title = lang === "en" ? "Privacy Policy · Licuri Games" : "Política de Privacidade · Licuri Games";
         document.getElementById("doc-pt").hidden = lang !== "pt";
         document.getElementById("doc-en").hidden = lang !== "en";
-        document.getElementById("nav-home").textContent = lang === "en" ? "Home" : "Início";
+        document.getElementById("nav-home").textContent = lang === "en" ? "Games" : "Jogos";
+        document.getElementById("nav-about").textContent = lang === "en" ? "About" : "Sobre";
+        document.getElementById("nav-privacy").textContent = lang === "en" ? "Privacy" : "Privacidade";
         document.getElementById("nav-support").textContent = lang === "en" ? "Support" : "Suporte";
         document.getElementById("footer-origin").textContent = lang === "en" ? "Licuri Games · Salvador, Brazil" : "Licuri Games · Salvador, Bahia";
-        document.getElementById("footer-home").textContent = lang === "en" ? "Home" : "Início";
+        document.getElementById("footer-home").textContent = lang === "en" ? "Games" : "Jogos";
         document.getElementById("footer-support").textContent = lang === "en" ? "Support" : "Suporte";
         const suffix = lang === "en" ? "?lang=en" : "";
         document.getElementById("nav-home").href = "./index.html" + suffix;
-        document.getElementById("nav-support").href = "./suporte.html" + suffix;
+        document.getElementById("nav-about").href = "./index.html" + suffix + "#/sobre";
+        document.getElementById("nav-support").href = "./index.html" + suffix + "#/suporte";
         document.getElementById("footer-home").href = "./index.html" + suffix;
-        document.getElementById("footer-support").href = "./suporte.html" + suffix;
+        document.getElementById("footer-support").href = "./index.html" + suffix + "#/suporte";
 
         document.querySelectorAll(".lang-toggle button").forEach(b => {
           b.classList.toggle("active", b.dataset.lang === lang);

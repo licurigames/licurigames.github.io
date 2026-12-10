@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  // --- Sound Engine (Soft organic wooden tones + Licuri brand chime) ---
+  // --- Sound Engine (Soft organic wooden tones + transition whoosh/chime) ---
   let audioCtx = null;
   let soundOn = true;
 
@@ -27,6 +27,24 @@
           g.connect(audioCtx.destination);
           o.start(t + i * 0.085);
           o.stop(t + i * 0.085 + 0.38);
+        });
+        return;
+      }
+
+      if (type === "transition") {
+        [330, 493.88].forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(freq, t + i * 0.055);
+          o.frequency.exponentialRampToValueAtTime(freq * 1.18, t + i * 0.055 + 0.14);
+          g.gain.setValueAtTime(0.001, t + i * 0.055);
+          g.gain.exponentialRampToValueAtTime(0.085, t + i * 0.055 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + i * 0.055 + 0.18);
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start(t + i * 0.055);
+          o.stop(t + i * 0.055 + 0.2);
         });
         return;
       }
@@ -109,7 +127,45 @@
     </svg>`;
   }
 
-  // --- Tactile Domino Tile SVG (real pips!) ---
+  // --- Transition Curtain Emblems ---
+  const EMBLEMS = {
+    home: logoASvg(true),
+    sobre: logoASvg(true),
+    embarque: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="34" width="96" height="46" rx="18" fill="#FBF4E4"/>
+      <rect x="24" y="46" width="20" height="16" rx="5" fill="#D98C2B"/>
+      <rect x="50" y="46" width="20" height="16" rx="5" fill="#D98C2B"/>
+      <rect x="76" y="46" width="22" height="16" rx="5" fill="#2E6E52"/>
+      <circle cx="34" cy="82" r="10" fill="#2E231D" stroke="#FBF4E4" stroke-width="3"/>
+      <circle cx="86" cy="82" r="10" fill="#2E231D" stroke="#FBF4E4" stroke-width="3"/>
+    </svg>`,
+    domino: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="34" width="92" height="52" rx="14" fill="#FBF4E4"/>
+      <line x1="60" y1="42" x2="60" y2="78" stroke="#DECFAE" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="4" fill="#EBB138"/>
+      <circle cx="37" cy="60" r="6" fill="#2E231D"/>
+      <circle cx="76" cy="49" r="5" fill="#D98C2B"/>
+      <circle cx="91" cy="71" r="5" fill="#D98C2B"/>
+    </svg>`,
+    elect: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 46 C18 32, 34 28, 56 32 L60 58 L24 62 Z" fill="#FBF4E4"/>
+      <path d="M62 30 L102 36 L96 62 L62 58 Z" fill="#EBB138"/>
+      <path d="M24 66 L62 62 L58 88 L28 88 Z" fill="#FFF0BF"/>
+      <path d="M66 64 L98 66 L92 90 L62 88 Z" fill="#2E6E52"/>
+      <circle cx="61" cy="60" r="9" fill="#2E231D" stroke="#FBF4E4" stroke-width="3"/>
+    </svg>`,
+    privacidade: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <path d="M60 16 C44 26, 28 28, 22 30 V58 C22 82, 42 98, 60 106 C78 98, 98 82, 98 58 V30 C92 28, 76 26, 60 16 Z" fill="#FBF4E4"/>
+      <path d="M44 60 L55 71 L77 48" stroke="#2E6E52" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>`,
+    suporte: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="16" y="28" width="88" height="62" rx="18" fill="#FBF4E4"/>
+      <path d="M26 42 L60 66 L94 42" stroke="#D98C2B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="94" cy="30" r="10" fill="#EBB138" stroke="#2E6E52" stroke-width="3"/>
+    </svg>`
+  };
+
+  // --- Tactile Domino Tile SVG (real pips) ---
   const PIP_COORDS = {
     0: [],
     1: [[50, 50]],
@@ -175,52 +231,76 @@
     licuri: logoASvg(true)
   };
 
-  // --- Localized Copy (Zero Slogan) ---
+  // --- Player-first Copy (PT & EN, zero dev jargon, zero slogan) ---
   const I18N = {
     pt: {
+      navGames: "Jogos",
+      navAbout: "Sobre",
       navPrivacy: "Privacidade",
       navSupport: "Suporte",
       soundOn: "Som",
       soundOff: "Mudo",
       footerOrigin: "Licuri Games · Salvador, Bahia",
+      footerAbout: "Sobre",
       footerPrivacy: "Política de Privacidade",
       footerSupport: "Suporte",
       shelfTitle: "Cartuchos na prateleira",
       shelfKeys: "← → no teclado",
       inConsole: "No console",
       storesSoon: "App Store · Google Play",
+      backConsole: "← Voltar para o console",
+      otherGames: "Outros jogos da Licuri",
+      tryRightHere: "Teste a ideia aqui mesmo",
+      followGame: "Quero saber quando sair",
       replay: "Jogar de novo",
       newRound: "Nova rodada",
       restart: "Reiniciar",
+      specGenre: "Gênero",
+      specPlayers: "Jogadores",
+      specStatus: "Situação",
+      curtainHome: "Licuri Pocket",
+      curtainAbout: "Sobre a Licuri",
+      curtainPrivacy: "Privacidade",
+      curtainSupport: "Suporte",
       carts: {
         embarque: {
           num: "01",
           shortLabel: "EMBARQUE",
           title: "Embarque",
-          meta: "Quebra-cabeça · iOS e Android · Em produção",
-          desc: "Desengarrafe o pátio e embarque cada passageiro no ônibus da sua cor. Fases determinísticas, limpas e sem sorte falsa.",
-          cta: "Falar sobre o Embarque",
-          ctaHref: "mailto:contato@licurigames.com?subject=Embarque%20-%20Licuri%20Games",
-          hint: "Aperte [A] Âmbar ou [B] Verde — ou clique direto nos ônibus",
-          btnA: "Âmbar",
+          meta: "Quebra-cabeça · iOS e Android",
+          platforms: "App Store · Google Play",
+          desc: "O pátio está travado e a fila só cresce. Manobre os ônibus na ordem certa e embarque cada passageiro pela cor.",
+          cta: "Ver página do Embarque",
+          route: "embarque",
+          hint: "Aperte [A] Laranja, [B] Verde ou clique nos ônibus",
+          btnA: "Laranja",
           btnB: "Verde",
           hudTitle: "EMBARQUE · DEMO",
           hudDone: "CONCLUÍDO ★",
           hudQueue: "FILA",
-          lineAmber: "[A] Âmbar",
+          lineAmber: "[A] Laranja",
           lineGreen: "[B] Verde",
           nextLabel: "Próximo →",
-          allBoarded: "Todos embarcados! ★"
+          allBoarded: "Todos embarcados! ★",
+          detailLead: "Um quebra-cabeça de lógica sobre organizar um pátio lotado de ônibus sem deixar a fila de passageiros travar.",
+          detailBody: "Cada fase coloca veículos bloqueando uns aos outros enquanto a fila embaixo espera para embarcar. O segredo está na ordem em que você libera cada ônibus: um movimento apressado entope o pátio; a sequência certa limpa tudo com facilidade.",
+          specs: { genre: "Quebra-cabeça", players: "1 jogador", status: "Em produção" },
+          points: [
+            { title: "Lógica do começo ao fim", text: "Toda fase tem solução de verdade. Se o pátio travou, dá para repensar a ordem e virar o jogo." },
+            { title: "No seu ritmo", text: "Sem cronômetro apressando sua cabeça. Funciona para jogar uma fase rápida ou emendar várias seguidas." },
+            { title: "Sobe o nível aos poucos", text: "Começa direto ao ponto e vai trazendo pátios mais apertados e situações novas conforme você avança." }
+          ]
         },
         domino: {
           num: "02",
           shortLabel: "DOMINÓ",
           title: "Dominó Baiano",
-          meta: "Mesa 2×2 Online · iOS e Android · Em produção",
-          desc: "O dominó de dupla da Bahia com partidas rápidas, servidor autoritativo contra trapaça e o estalo da pedra batendo na mesa.",
-          cta: "Falar sobre o Dominó",
-          ctaHref: "mailto:contato@licurigames.com?subject=Domin%C3%B3%20Baiano%20-%20Licuri%20Games",
-          hint: "Clique na pedra que casa com a ponta aberta — ou aperte [A]",
+          meta: "Jogo de mesa 2×2 · iOS e Android",
+          platforms: "App Store · Google Play",
+          desc: "O dominó de dupla jogado na Bahia, agora no celular. Partidas 2 contra 2 rápidas, regra fiel e a sensação de bater a pedra na mesa.",
+          cta: "Ver página do Dominó",
+          route: "domino",
+          hint: "Clique na pedra que casa com a ponta aberta ou aperte [A]",
           btnA: "Bater",
           btnB: "Nova",
           hudTitle: "DOMINÓ BAIANO · 2×2",
@@ -228,87 +308,150 @@
           msgStart: "Bata uma pedra com ponta",
           msgGood: "Boa! Agora encaixe ponta",
           msgWrong: "Não casa com",
-          msgWon: "Bateu! Mesa fechada ★"
+          msgWon: "Bateu! Mesa fechada ★",
+          detailLead: "O clássico dominó de dupla da Bahia, pensado para partidas rápidas, mesa limpa e parceria de verdade.",
+          detailBody: "Quem joga dominó na Bahia sabe que o jogo vai muito além da sorte na mão: é ler o parceiro, contar as pedras que já saíram e saber a hora certa de fechar a mesa. Fizemos o jogo para entregar esse ritmo direto no celular.",
+          specs: { genre: "Jogo de mesa", players: "4 jogadores (2×2)", status: "Em produção" },
+          points: [
+            { title: "Duplas 2 contra 2", text: "Jogue em parceria como numa mesa de verdade, acompanhando cada jogada do parceiro e dos adversários." },
+            { title: "Mesa fácil de ler", text: "Pedras grandes, boa legibilidade no celular e resposta imediata quando a peça bate na mesa." },
+            { title: "Entrou, jogou", text: "Sem menus intermináveis nem distrações no meio da partida. É abrir o app e jogar." }
+          ]
         },
         elect: {
           num: "03",
           shortLabel: "ELECT",
           title: "elect",
-          meta: "Estratégia · Atlas · Protótipo",
-          desc: "Simulador estratégico de campanha eleitoral com direção de arte de atlas impresso. Aloque recurso, monte alianças e vire regiões inteiras no mapa.",
-          cta: "Falar sobre o elect",
-          ctaHref: "mailto:contato@licurigames.com?subject=elect%20-%20Licuri%20Games",
+          meta: "Estratégia · PC e Mobile",
+          platforms: "PC · iOS · Android",
+          desc: "Comande uma campanha eleitoral do zero. Escolha onde investir tempo, verba e alianças para virar o mapa até o dia da votação.",
+          cta: "Ver página do elect",
+          route: "elect",
           hint: "Clique nas regiões do mapa para passar de 50% em 3 comícios",
           btnA: "Comício",
           btnB: "Reset",
-          hudTitle: "ELECT · ATLAS",
+          hudTitle: "ELECT · DEMO",
           hudWon: "ELEITO ★",
           hudTurns: "COMÍCIOS",
           votesLabel: "Votos",
           goalLabel: "meta: 51%",
           wonSuffix: "conquistado",
-          flipPrefix: "Virar"
+          flipPrefix: "Virar",
+          regions: ["Norte", "Centro", "Costa", "Sul"],
+          detailLead: "Um jogo de estratégia de campanha eleitoral onde cada escolha muda o humor do eleitorado no mapa.",
+          detailBody: "O tempo até o dia da eleição é curto e o orçamento nunca dá para tudo. Você precisa decidir em quais regiões investir, que temas defender e quando apostar em uma virada de última hora para formar maioria.",
+          specs: { genre: "Estratégia", players: "1 jogador", status: "Em desenvolvimento" },
+          points: [
+            { title: "Decisões com peso", text: "Não dá para agradar todo mundo ao mesmo tempo. Cada escolha fortalece um lado e cobra seu preço em outro." },
+            { title: "Mapa em movimento", text: "Acompanhe as pesquisas mudarem turno a turno e dispute cada região até o fechamento das urnas." },
+            { title: "Interface limpa", text: "Partidas enxutas e claras para pensar com calma, sem planilhas confusas ocupando a tela." }
+          ]
         },
         licuri: {
           num: "00",
-          shortLabel: "ESTÚDIO",
+          shortLabel: "SOBRE",
           title: "Licuri Games",
           meta: "Salvador, Bahia · Produtora Independente",
-          desc: "Licuri é o coquinho dourado do sertão da Bahia. Desenvolvemos jogos mobile independentes focados em regras claras, sensação tátil e engenharia limpa.",
-          cta: "Entrar em contato",
-          ctaHref: "mailto:contato@licurigames.com",
+          platforms: "Salvador, Bahia",
+          desc: "Somos um estúdio independente baiano focado em jogos claros, táteis e sem truques para prender ou cansar o jogador.",
+          cta: "Conhecer a Licuri",
+          route: "sobre",
           hint: "Aperte [A] para ouvir o acorde da Licuri",
           btnA: "Som",
           btnB: "Próx.",
           studioSub: "Salvador, Bahia · Desde 2026",
           studioHint: "Aperte [A] para tocar o acorde"
         }
+      },
+      about: {
+        eyebrow: "Sobre a produtora",
+        title: "Quem faz a Licuri Games",
+        lead: "A Licuri Games é uma produtora independente de jogos nascida em Salvador, Bahia. Fazemos jogos que respeitam a inteligência e o tempo de quem está jogando.",
+        originLatin: "Syagrus coronata · Sertão da Bahia",
+        originCaption: "O licuri é uma palmeira nativa da Bahia. Seu coquinho dourado é pequeno, resistente e muito presente na culinária e no artesanato daqui.",
+        storyTitle: "Por que Licuri?",
+        storyP1: "Queríamos um nome ligado à nossa origem na Bahia sem cair em estereótipo, e que também fosse leve e fácil de falar em qualquer lugar do mundo.",
+        storyP2: "O coquinho do licuri traduz bem o tipo de jogo que a gente quer criar: compacto no tamanho, firme na construção e cheio de cuidado por dentro.",
+        philTitle: "Como pensamos os jogos",
+        philP1: "Grande parte dos jogos hoje tenta vencer o jogador pelo cansaço: barra de energia falsa, janela pulando a cada 30 segundos, mecânica de cassino escondida em jogo casual.",
+        philP2: "Nosso caminho é o oposto. Preferimos fazer poucos jogos, bem-acabados, com regras fáceis de entender no primeiro minuto e profundidade real para quem quiser ficar.",
+        pillars: [
+          { title: "Sem caça-níquel", text: "Nada de roleta predatória, temporizador artificial ou truque para empurrar compra por impulso." },
+          { title: "Regras de verdade", text: "Jogos feitos para recompensar atenção, lógica e parceria, sem depender de sorte inventada ou cliques em anúncios." },
+          { title: "Cuidado em cada toque", text: "Som, ritmo, leitura na tela e sensação física importam tanto quanto a regra do jogo." }
+        ],
+        ctaGames: "Explorar os jogos no console",
+        ctaContact: "Falar com a gente"
       }
     },
     en: {
+      navGames: "Games",
+      navAbout: "About",
       navPrivacy: "Privacy",
       navSupport: "Support",
       soundOn: "Sound",
       soundOff: "Muted",
       footerOrigin: "Licuri Games · Salvador, Brazil",
+      footerAbout: "About",
       footerPrivacy: "Privacy Policy",
       footerSupport: "Support",
       shelfTitle: "Cartridges on the shelf",
       shelfKeys: "← → on keyboard",
       inConsole: "Inserted",
       storesSoon: "App Store · Google Play",
+      backConsole: "← Back to the console",
+      otherGames: "More from Licuri",
+      tryRightHere: "Try the core idea right here",
+      followGame: "Notify me at launch",
       replay: "Play again",
       newRound: "New hand",
       restart: "Restart",
+      specGenre: "Genre",
+      specPlayers: "Players",
+      specStatus: "Status",
+      curtainHome: "Licuri Pocket",
+      curtainAbout: "About Licuri",
+      curtainPrivacy: "Privacy Policy",
+      curtainSupport: "Support",
       carts: {
         embarque: {
           num: "01",
           shortLabel: "EMBARQUE",
           title: "Embarque",
-          meta: "Deterministic Puzzle · iOS & Android · In development",
-          desc: "Untangle the depot and match every passenger to the right colored bus. Crisp, deterministic puzzles built without fake RNG.",
-          cta: "Ask about Embarque",
-          ctaHref: "mailto:contato@licurigames.com?subject=Embarque%20-%20Licuri%20Games",
-          hint: "Press [A] Amber or [B] Green — or click the buses directly",
-          btnA: "Amber",
+          meta: "Puzzle · iOS & Android",
+          platforms: "App Store · Google Play",
+          desc: "The bus yard is jammed and the line keeps growing. Move buses out in the right order and board every passenger by color.",
+          cta: "Open Embarque page",
+          route: "embarque",
+          hint: "Press [A] Orange, [B] Green, or click the buses directly",
+          btnA: "Orange",
           btnB: "Green",
           hudTitle: "EMBARQUE · DEMO",
           hudDone: "CLEARED ★",
           hudQueue: "QUEUE",
-          lineAmber: "[A] Amber",
+          lineAmber: "[A] Orange",
           lineGreen: "[B] Green",
           nextLabel: "Next →",
-          allBoarded: "Everyone boarded! ★"
+          allBoarded: "Everyone boarded! ★",
+          detailLead: "A clean logic puzzle about clearing a packed bus depot without jamming the passenger queue.",
+          detailBody: "Each level starts with buses blocking one another while colored passengers line up below. Picking the right order is everything: one rushed move locks the yard, while the right sequence clears the board effortlessly.",
+          specs: { genre: "Puzzle", players: "1 player", status: "In production" },
+          points: [
+            { title: "Pure logic", text: "Every level has a real solution. If the yard locks up, rethink the order and turn it around." },
+            { title: "Play at your pace", text: "No ticking clock stressing you out. Great for one quick puzzle in line or ten in a row." },
+            { title: "Steady escalation", text: "Simple to pick up in seconds, gradually introducing tighter yards and clever twists." }
+          ]
         },
         domino: {
           num: "02",
           shortLabel: "DOMINO",
           title: "Dominó Baiano",
-          meta: "2×2 Online Tabletop · iOS & Android · In development",
-          desc: "Bahia's classic 2-on-2 dominoes brought online with an authoritative server, snappy rounds, and real tabletop weight.",
-          cta: "Ask about Dominó Baiano",
-          ctaHref: "mailto:contato@licurigames.com?subject=Domino%20Baiano%20-%20Licuri%20Games",
-          hint: "Click a tile that matches the open end — or press [A]",
+          meta: "2×2 Tabletop · iOS & Android",
+          platforms: "App Store · Google Play",
+          desc: "Bahia's beloved 2-on-2 dominoes, built for mobile. Fast partner matches, faithful rules, and the crisp snap of tiles hitting the table.",
+          cta: "Open Dominó page",
+          route: "domino",
+          hint: "Click a tile that matches the open end, or press [A]",
           btnA: "Play",
           btnB: "New",
           hudTitle: "DOMINÓ BAIANO · 2×2",
@@ -316,41 +459,80 @@
           msgStart: "Match a tile with",
           msgGood: "Nice! Now match",
           msgWrong: "Doesn't match",
-          msgWon: "Domino! Table cleared ★"
+          msgWon: "Domino! Table cleared ★",
+          detailLead: "Classic Bahian partner dominoes designed for quick rounds, crisp readability, and real teamwork.",
+          detailBody: "Anyone who has played dominoes in Bahia knows luck is only half the story: reading your partner, tracking played tiles, and knowing when to lock the board make every round electric.",
+          specs: { genre: "Tabletop", players: "4 players (2×2)", status: "In production" },
+          points: [
+            { title: "True 2-on-2 play", text: "Team up with a partner, track what is on the table, and close out rounds together." },
+            { title: "Clear, tactile board", text: "Large tiles, effortless phone readability, and satisfying sound every time a piece hits the table." },
+            { title: "Jump right in", text: "No bloated menus or clutter between rounds. Open the app and play." }
+          ]
         },
         elect: {
           num: "03",
           shortLabel: "ELECT",
           title: "elect",
-          meta: "Campaign Strategy · Atlas · Prototype",
-          desc: "A political campaign strategy simulator with printed Atlas art direction. Allocate resources, build alliances, and flip entire regions.",
-          cta: "Ask about elect",
-          ctaHref: "mailto:contato@licurigames.com?subject=elect%20-%20Licuri%20Games",
+          meta: "Strategy · PC & Mobile",
+          platforms: "PC · iOS · Android",
+          desc: "Run an election campaign from scratch. Decide where to spend time, budget, and alliances to flip the map before election day.",
+          cta: "Open elect page",
+          route: "elect",
           hint: "Click regions on the map to cross 50% within 3 rallies",
           btnA: "Rally",
           btnB: "Reset",
-          hudTitle: "ELECT · ATLAS",
+          hudTitle: "ELECT · DEMO",
           hudWon: "ELECTED ★",
           hudTurns: "RALLIES",
           votesLabel: "Votes",
           goalLabel: "goal: 51%",
           wonSuffix: "secured",
-          flipPrefix: "Flip"
+          flipPrefix: "Flip",
+          regions: ["North", "Central", "Coast", "South"],
+          detailLead: "A political campaign strategy game where every choice reshapes the map.",
+          detailBody: "Election day comes fast and your resources never stretch far enough. Choose which regions to campaign in, which stances to hold, and when to make a late push to build a winning majority.",
+          specs: { genre: "Strategy", players: "1 player", status: "In development" },
+          points: [
+            { title: "Meaningful trade-offs", text: "You cannot please every voter at once. Every decision gains ground somewhere and costs you elsewhere." },
+            { title: "A living map", text: "Watch polls shift turn by turn as you contest each region up to voting day." },
+            { title: "Clean interface", text: "Deep strategic choices presented clearly on any screen, without messy spreadsheets." }
+          ]
         },
         licuri: {
           num: "00",
-          shortLabel: "STUDIO",
+          shortLabel: "ABOUT",
           title: "Licuri Games",
           meta: "Salvador, Brazil · Independent Studio",
-          desc: "Named after Bahia's native golden palm nut. We build independent mobile games focused on crisp mechanics, tactile feel, and clean engineering.",
-          cta: "Get in touch",
-          ctaHref: "mailto:contato@licurigames.com",
+          platforms: "Salvador, Brazil",
+          desc: "An independent studio from Bahia building clear, tactile games without tricks designed to exhaust or nag the player.",
+          cta: "About Licuri Games",
+          route: "sobre",
           hint: "Press [A] to hear the Licuri chime",
           btnA: "Chime",
           btnB: "Next",
           studioSub: "Salvador, Brazil · Est. 2026",
           studioHint: "Press [A] to play the studio chime"
         }
+      },
+      about: {
+        eyebrow: "About the studio",
+        title: "Who is behind Licuri Games",
+        lead: "Licuri Games is an independent game studio based in Salvador, Bahia, Brazil. We build games that respect the player's time and intelligence.",
+        originLatin: "Syagrus coronata · Bahia, Brazil",
+        originCaption: "Licuri is a palm tree native to Bahia's hinterlands. Its small golden nut is tough, flavorful, and woven into local food and craft.",
+        storyTitle: "Why Licuri?",
+        storyP1: "We wanted a name rooted in Bahia without relying on clichés, while staying light and easy to pronounce anywhere in the world.",
+        storyP2: "The licuri nut captures the kind of games we aim to make: compact, solidly built, and full of care inside.",
+        philTitle: "How we make games",
+        philP1: "Too many games today try to wear players down with fake energy timers, constant pop-ups, and casino mechanics dressed up as casual fun.",
+        philP2: "We prefer the opposite path: making fewer games, polishing every detail, with rules you grasp in a minute and depth worth returning to.",
+        pillars: [
+          { title: "No dark patterns", text: "No predatory wheels, artificial stamina walls, or nag screens pushing impulse purchases." },
+          { title: "Real mechanics", text: "Games built to reward logic, timing, and teamwork rather than ad-clicking." },
+          { title: "Craft in every touch", text: "Sound, pacing, visual clarity, and physical feel matter just as much as the rules." }
+        ],
+        ctaGames: "Explore the games",
+        ctaContact: "Get in touch"
       }
     }
   };
@@ -362,7 +544,18 @@
     licuri:   { plastic: "#EBB138", dark: "#B47A14", labelBg: "#2E231D", labelFg: "#FBF4E4" }
   };
 
+  const ROUTE_THEME = {
+    home:        { bg: "#2E6E52", emblem: "home" },
+    sobre:       { bg: "#2E6E52", emblem: "sobre" },
+    embarque:    { bg: "#D98C2B", emblem: "embarque" },
+    domino:      { bg: "#2E6E52", emblem: "domino" },
+    elect:       { bg: "#BE6F1D", emblem: "elect" },
+    privacidade: { bg: "#2E231D", emblem: "privacidade" },
+    suporte:     { bg: "#2E6E52", emblem: "suporte" }
+  };
+
   const CART_ORDER = ["embarque", "domino", "elect", "licuri"];
+  const GAME_ROUTES = ["embarque", "domino", "elect"];
 
   function freshEmbarque() {
     const queue = ["amber", "green", "amber", "green", "amber"];
@@ -387,10 +580,10 @@
     return {
       turns: 3,
       regions: [
-        { id: 0, name: "Litoral",   votes: 18, won: true },
-        { id: 1, name: "Sertão",    votes: 22, won: false },
-        { id: 2, name: "Recôncavo", votes: 20, won: false },
-        { id: 3, name: "Chapada",   votes: 16, won: false }
+        { id: 0, votes: 18, won: true },
+        { id: 1, votes: 22, won: false },
+        { id: 2, votes: 20, won: false },
+        { id: 3, votes: 16, won: false }
       ]
     };
   }
@@ -404,23 +597,119 @@
     return navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en" : "pt";
   }
 
+  function parseRouteFromHash() {
+    const raw = (window.location.hash || "").replace(/^#\/?/, "").trim().toLowerCase();
+    if (raw === "sobre" || raw === "about") return "sobre";
+    if (raw === "privacidade" || raw === "privacy") return "privacidade";
+    if (raw === "suporte" || raw === "support") return "suporte";
+    if (raw === "embarque" || raw === "domino" || raw === "elect") return raw;
+    return "home";
+  }
+
   const state = {
     lang: detectInitialLang(),
+    route: parseRouteFromHash(),
     cart: "embarque",
     seating: false,
     chimePulse: false,
+    transitioning: false,
     embarque: freshEmbarque(),
     domino: freshDomino(),
     elect: freshElect()
   };
 
-  // --- Mini-game actions ---
+  if (GAME_ROUTES.includes(state.route)) {
+    state.cart = state.route;
+  }
+
+  // --- Creative Iris Page Transition ---
+  function getCurtain() {
+    let el = document.getElementById("iris-curtain");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "iris-curtain";
+      el.className = "iris-curtain";
+      el.setAttribute("aria-hidden", "true");
+      el.innerHTML = `
+        <div class="iris-emblem">
+          <div class="iris-emblem-icon" id="iris-icon"></div>
+          <div class="iris-emblem-label" id="iris-label"></div>
+        </div>
+      `;
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  function navigateTo(targetRoute, ev = null, pushHash = true) {
+    if (state.transitioning || targetRoute === state.route) return;
+    state.transitioning = true;
+
+    const curtain = getCurtain();
+    const theme = ROUTE_THEME[targetRoute] || ROUTE_THEME.home;
+    const t = I18N[state.lang];
+
+    let label = t.curtainHome;
+    if (targetRoute === "sobre") label = t.curtainAbout;
+    else if (targetRoute === "privacidade") label = t.curtainPrivacy;
+    else if (targetRoute === "suporte") label = t.curtainSupport;
+    else if (t.carts[targetRoute]) label = t.carts[targetRoute].title;
+
+    const tx = ev && typeof ev.clientX === "number" && ev.clientX > 0
+      ? `${Math.round(ev.clientX)}px`
+      : "50%";
+    const ty = ev && typeof ev.clientY === "number" && ev.clientY > 0
+      ? `${Math.round(ev.clientY)}px`
+      : "50%";
+
+    curtain.style.setProperty("--tx", tx);
+    curtain.style.setProperty("--ty", ty);
+    curtain.style.setProperty("--curtain-bg", theme.bg);
+    document.getElementById("iris-icon").innerHTML = EMBLEMS[theme.emblem] || EMBLEMS.home;
+    document.getElementById("iris-label").textContent = label;
+
+    curtain.classList.remove("opening");
+    void curtain.offsetWidth;
+    curtain.classList.add("closing");
+    playSfx("transition");
+
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const closeMs = reduced ? 140 : 370;
+    const holdMs = reduced ? 40 : 120;
+    const openMs = reduced ? 160 : 420;
+
+    setTimeout(() => {
+      state.route = targetRoute;
+      if (GAME_ROUTES.includes(targetRoute)) {
+        state.cart = targetRoute;
+      }
+      if (pushHash) {
+        const nextHash = targetRoute === "home" ? "#/" : `#/${targetRoute}`;
+        if (window.location.hash !== nextHash) {
+          history.pushState(null, "", nextHash);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+      render(true);
+
+      setTimeout(() => {
+        curtain.classList.remove("closing");
+        curtain.classList.add("opening");
+        setTimeout(() => {
+          curtain.classList.remove("opening");
+          state.transitioning = false;
+        }, openMs);
+      }, holdMs);
+    }, closeMs);
+  }
+
+  // --- Mini-game Actions ---
   function playEmbarque(color) {
     const g = state.embarque;
     if (g.won) {
       state.embarque = freshEmbarque();
       playSfx("cart");
-      render();
+      render(false);
       return;
     }
     if (g.queue[0] === color) {
@@ -438,10 +727,10 @@
       playSfx("bad");
       setTimeout(() => {
         g.shake = false;
-        render();
+        render(false);
       }, 240);
     }
-    render();
+    render(false);
   }
 
   function playDomino(idx) {
@@ -449,7 +738,7 @@
     if (g.won) {
       state.domino = freshDomino();
       playSfx("cart");
-      render();
+      render(false);
       return;
     }
     const openEnd = g.chain[g.chain.length - 1][1];
@@ -476,7 +765,7 @@
       g.status = "wrong";
       playSfx("bad");
     }
-    render();
+    render(false);
   }
 
   function playElect(id) {
@@ -485,7 +774,7 @@
     if (g.turns === 0 || total > 50) {
       state.elect = freshElect();
       playSfx("cart");
-      render();
+      render(false);
       return;
     }
     const reg = g.regions.find(r => r.id === id);
@@ -494,7 +783,7 @@
     g.turns--;
     const nextTotal = g.regions.filter(r => r.won).reduce((acc, r) => acc + r.votes, 0);
     playSfx(nextTotal > 50 ? "win" : "good");
-    render();
+    render(false);
   }
 
   function triggerButtonA() {
@@ -511,10 +800,10 @@
     } else {
       state.chimePulse = true;
       playSfx("chime");
-      render();
+      render(false);
       setTimeout(() => {
         state.chimePulse = false;
-        render();
+        render(false);
       }, 420);
     }
   }
@@ -526,11 +815,11 @@
     } else if (state.cart === "domino") {
       state.domino = freshDomino();
       playSfx("cart");
-      render();
+      render(false);
     } else if (state.cart === "elect") {
       state.elect = freshElect();
       playSfx("cart");
-      render();
+      render(false);
     } else {
       stepCart(1);
     }
@@ -548,7 +837,7 @@
     state.cart = id;
     state.seating = true;
     playSfx("cart");
-    render();
+    render(false);
     setTimeout(() => {
       state.seating = false;
     }, 300);
@@ -560,11 +849,11 @@
     switchCart(CART_ORDER[(i + delta + CART_ORDER.length) % CART_ORDER.length]);
   }
 
-  // --- Screen Renderer ---
-  function renderScreen(t) {
-    const c = t.carts[state.cart];
+  // --- Reusable Interactive Mini-game Screen ---
+  function renderScreen(t, gameId) {
+    const c = t.carts[gameId];
 
-    if (state.cart === "embarque") {
+    if (gameId === "embarque") {
       const g = state.embarque;
       return `
         <div class="screen-content mini-wrap" style="background:#FBF4E4; color:#2E231D;">
@@ -626,7 +915,7 @@
       `;
     }
 
-    if (state.cart === "domino") {
+    if (gameId === "domino") {
       const g = state.domino;
       const openEnd = g.chain[g.chain.length - 1][1];
       let msg = `${c.msgStart} ${openEnd}`;
@@ -662,7 +951,7 @@
       `;
     }
 
-    if (state.cart === "elect") {
+    if (gameId === "elect") {
       const g = state.elect;
       const pct = g.regions.filter(r => r.won).reduce((acc, r) => acc + r.votes, 0);
       const won = pct > 50;
@@ -676,7 +965,7 @@
           <div class="elect-grid">
             ${g.regions.map(r => `
               <button type="button" data-reg="${r.id}" class="elect-region ${r.won ? "won" : ""}" style="background:${r.won ? "#2E6E52" : "#EFE3C6"}; color:${r.won ? "#FBF4E4" : "#2E231D"};">
-                <div style="font-family:var(--font-display); font-weight:700; font-size:12px; line-height:1.2;">${r.name}</div>
+                <div style="font-family:var(--font-display); font-weight:700; font-size:12px; line-height:1.2;">${c.regions[r.id]}</div>
                 <div style="font-family:var(--font-display); font-weight:500; font-size:10px; opacity:0.84; margin-top:2px;">
                   ${r.won ? `+${r.votes}% ${c.wonSuffix}` : `${c.flipPrefix} +${r.votes}%`}
                 </div>
@@ -707,18 +996,454 @@
     `;
   }
 
-  // --- Main Render ---
-  function render() {
-    const t = I18N[state.lang];
+  // --- View 1: Home Console ---
+  function renderHomeView(t, animate) {
     const cur = t.carts[state.cart];
     const curStyle = CART_STYLE[state.cart];
+    return `
+      <div class="hero-grid ${animate ? "view-enter" : ""}">
+        <section class="console-column" aria-label="Licuri Pocket">
+          <div class="console-rig">
+            <div class="seated-cart-wrap">
+              <div class="seated-cart ${state.seating ? "seating" : ""}" style="background:${curStyle.plastic};">
+                <span class="seated-cart-code">${cur.num}</span>
+                <span class="seated-cart-label">${cur.shortLabel}</span>
+                <span class="seated-cart-grip" aria-hidden="true"></span>
+              </div>
+            </div>
 
+            <div class="console-chassis">
+              <div class="console-topbar">
+                <div class="console-led-group">
+                  <span class="console-led" aria-hidden="true"></span>
+                  <span class="console-model">Licuri Pocket</span>
+                </div>
+                <span class="console-counter">${cur.num} / 03</span>
+              </div>
+
+              <div class="console-bezel">
+                <div class="console-screen">
+                  ${renderScreen(t, state.cart)}
+                </div>
+              </div>
+
+              <div class="console-controls">
+                <div class="dpad-well">
+                  <button type="button" id="hw-prev" class="dpad-key" aria-label="Cartucho anterior">‹</button>
+                  <button type="button" id="hw-next" class="dpad-key" aria-label="Próximo cartucho">›</button>
+                </div>
+
+                <div class="speaker-grille" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                </div>
+
+                <div class="action-pair">
+                  <div class="action-slot">
+                    <button type="button" id="hw-b" class="nut-btn nut-btn-amber" aria-label="Botão B: ${cur.btnB}">B</button>
+                    <span class="action-caption">${cur.btnB}</span>
+                  </div>
+                  <div class="action-slot raised">
+                    <button type="button" id="hw-a" class="nut-btn nut-btn-gold" aria-label="Botão A: ${cur.btnA}">A</button>
+                    <span class="action-caption">${cur.btnA}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="controls-hint">${cur.hint}</p>
+        </section>
+
+        <section class="editorial-column">
+          <div>
+            <div class="game-meta">${cur.meta}</div>
+            <h1 class="game-title">${cur.title}</h1>
+            <p class="game-desc">${cur.desc}</p>
+            <div class="game-actions">
+              <button type="button" class="primary-cta" data-nav="${cur.route}">
+                <span>${cur.cta}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <span class="store-note">${cur.platforms || t.storesSoon}</span>
+            </div>
+          </div>
+
+          <div class="shelf-section">
+            <div class="shelf-header">
+              <span>${t.shelfTitle}</span>
+              <span>${t.shelfKeys}</span>
+            </div>
+            <div class="shelf-grid">
+              ${CART_ORDER.map(id => {
+                const c = t.carts[id];
+                const s = CART_STYLE[id];
+                const inserted = state.cart === id;
+                return `
+                  <button
+                    type="button"
+                    data-cart="${id}"
+                    class="cart-item ${inserted ? "inserted" : ""}"
+                    style="background:${s.plastic}; box-shadow: inset 0 2px 0 rgba(255,240,191,0.36), 0 6px 0 ${s.dark}, 0 10px 16px rgba(46,35,29,0.14);"
+                    aria-pressed="${inserted}"
+                  >
+                    <div class="cart-top">
+                      <span class="cart-num">${c.num}</span>
+                      <div class="cart-ridges" aria-hidden="true"><span></span><span></span></div>
+                    </div>
+                    <div class="cart-sticker" style="background:${s.labelBg};">
+                      <div class="cart-art">${CART_ART[id]}</div>
+                      <span class="cart-label" style="color:${s.labelFg};">${c.shortLabel}</span>
+                    </div>
+                    ${inserted ? `<div class="cart-status">${t.inConsole}</div>` : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  // --- View 2: Dedicated Game Page ---
+  function renderGameView(t, gameId, animate) {
+    const g = t.carts[gameId];
+    const s = CART_STYLE[gameId];
+    const others = GAME_ROUTES.filter(id => id !== gameId);
+
+    return `
+      <article class="detail-page ${animate ? "view-enter" : ""}">
+        <button type="button" class="back-pill" data-nav="home">${t.backConsole}</button>
+
+        <section class="game-detail-hero">
+          <div>
+            <div class="game-meta">${g.num} · ${g.meta}</div>
+            <h1 class="game-title">${g.title}</h1>
+            <p class="game-desc" style="font-size:18px; color:var(--licuri-cocoa); margin-bottom:14px;">${g.detailLead}</p>
+            <p class="game-desc">${g.detailBody}</p>
+
+            <div class="game-actions">
+              <a class="primary-cta" href="mailto:contato@licurigames.com?subject=${encodeURIComponent(g.title + " - Licuri Games")}">
+                <span>${t.followGame}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <span class="store-note">${g.platforms || t.storesSoon}</span>
+            </div>
+
+            <div class="game-specs">
+              <div>
+                <div class="spec-label">${t.specGenre}</div>
+                <div class="spec-val">${g.specs.genre}</div>
+              </div>
+              <div>
+                <div class="spec-label">${t.specPlayers}</div>
+                <div class="spec-val">${g.specs.players}</div>
+              </div>
+              <div>
+                <div class="spec-label">${t.specStatus}</div>
+                <div class="spec-val">${g.specs.status}</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="game-stage-frame" style="background:${s.plastic}; --frame-shadow:${s.dark};">
+              <div class="game-stage-inner">
+                ${renderScreen(t, gameId)}
+              </div>
+              <div class="game-stage-bar">
+                <span>${t.tryRightHere}</span>
+                <span>${g.num} / 03</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="points-grid">
+          ${g.points.map((pt, i) => `
+            <div>
+              <div class="point-num">0${i + 1}</div>
+              <h2 class="point-title">${pt.title}</h2>
+              <p class="point-text">${pt.text}</p>
+            </div>
+          `).join("")}
+        </section>
+
+        <section class="other-games-strip">
+          <span class="spec-label" style="font-size:12px;">${t.otherGames}</span>
+          <div class="other-games-list">
+            ${others.map(id => `
+              <button type="button" class="secondary-cta" data-nav="${id}">
+                <span>${t.carts[id].title}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            `).join("")}
+            <button type="button" class="secondary-cta" data-nav="sobre">
+              <span>${t.navAbout}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+      </article>
+    `;
+  }
+
+  // --- View 3: About Page ---
+  function renderAboutView(t, animate) {
+    const a = t.about;
+    return `
+      <article class="detail-page ${animate ? "view-enter" : ""}">
+        <button type="button" class="back-pill" data-nav="home">${t.backConsole}</button>
+
+        <section class="about-hero">
+          <div>
+            <div class="game-meta">${a.eyebrow}</div>
+            <h1 class="game-title">${a.title}</h1>
+            <p class="about-lead">${a.lead}</p>
+            <div class="game-actions">
+              <button type="button" class="primary-cta" data-nav="home">
+                <span>${a.ctaGames}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <a class="secondary-cta" href="mailto:contato@licurigames.com">${a.ctaContact}</a>
+            </div>
+          </div>
+
+          <aside class="origin-visual">
+            <div class="origin-mark">${logoASvg(true)}</div>
+            <div class="origin-latin">${a.originLatin}</div>
+            <p class="origin-caption">${a.originCaption}</p>
+          </aside>
+        </section>
+
+        <section class="about-story-grid">
+          <div class="about-block">
+            <h2>${a.storyTitle}</h2>
+            <p>${a.storyP1}</p>
+            <p>${a.storyP2}</p>
+          </div>
+          <div class="about-block">
+            <h2>${a.philTitle}</h2>
+            <p>${a.philP1}</p>
+            <p>${a.philP2}</p>
+          </div>
+        </section>
+
+        <section class="points-grid">
+          ${a.pillars.map((pt, i) => `
+            <div>
+              <div class="point-num">0${i + 1}</div>
+              <h2 class="point-title">${pt.title}</h2>
+              <p class="point-text">${pt.text}</p>
+            </div>
+          `).join("")}
+        </section>
+      </article>
+    `;
+  }
+
+  // --- View 4: Privacy Policy (in-SPA with identical Iris transition) ---
+  function renderPrivacyView(t, animate) {
+    if (state.lang === "en") {
+      return `
+        <article class="doc-main ${animate ? "view-enter" : ""}">
+          <button type="button" class="back-pill" data-nav="home">${t.backConsole}</button>
+          <div class="doc-eyebrow" style="margin-top:16px;">Legal Document · App Store &amp; Google Play</div>
+          <h1 class="doc-title">Privacy Policy</h1>
+          <p class="doc-updated">Last updated: December 9, 2026</p>
+
+          <div class="doc-callout">
+            <strong>Plain-English summary:</strong> We respect your privacy. <strong>Licuri Games</strong> does not sell your personal data, does not perform invasive cross-app tracking, and only processes the technical minimum required to keep our games running cleanly.
+          </div>
+
+          <section class="doc-section">
+            <h2>1. Scope</h2>
+            <p>This Privacy Policy applies to <strong>licurigames.com</strong> and games published by <strong>Licuri Games</strong> on desktop, the Apple App Store, Google Play, and other platforms, including <em>Embarque</em> (<code>com.licurigames.embarque</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>), and future titles.</p>
+          </section>
+
+          <section class="doc-section">
+            <h2>2. Information We May Process</h2>
+            <ul>
+              <li><strong>Local game progress:</strong> completed levels, audio settings, and preferences are stored locally on your device.</li>
+              <li><strong>Online multiplayer games (e.g., Dominó Baiano):</strong> to match players and keep matches fair, we may process your chosen display name, platform session identifiers (such as Apple Game Center or Google Play Games), and gameplay events.</li>
+              <li><strong>Crash diagnostics:</strong> anonymized crash logs and device/OS version metrics provided by platform stores, used strictly to fix bugs and improve stability.</li>
+              <li><strong>Support emails:</strong> if you email us directly, we use your address solely to reply to your inquiry.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h2>3. What We Do NOT Do</h2>
+            <ul>
+              <li>We do not sell or rent personal data to data brokers or third parties.</li>
+              <li>We do not access precise GPS location, contacts, photos, or microphone.</li>
+              <li>We do not require sensitive personal details to play offline titles.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h2>4. Platform Services</h2>
+            <p>When a game integrates Apple services (App Store / Game Center), Google services (Google Play Games / Billing), or multiplayer server hosting, payment and platform authentication processing are governed by those providers' respective privacy policies.</p>
+          </section>
+
+          <section class="doc-section">
+            <h2>5. Children's Privacy</h2>
+            <p>We do not knowingly collect personally identifiable information from children under 13 (or the applicable age of digital consent under COPPA, GDPR, or Brazil's LGPD). If you believe any information was inadvertently submitted, contact us and we will promptly delete it.</p>
+          </section>
+
+          <section class="doc-section">
+            <h2>6. Your Rights &amp; Data Deletion</h2>
+            <p>Under LGPD, GDPR, and applicable privacy laws, you may request access, correction, or complete deletion of any data linked to your gameplay account or support correspondence at <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">contato@licurigames.com</a>.</p>
+          </section>
+        </article>
+      `;
+    }
+
+    return `
+      <article class="doc-main ${animate ? "view-enter" : ""}">
+        <button type="button" class="back-pill" data-nav="home">${t.backConsole}</button>
+        <div class="doc-eyebrow" style="margin-top:16px;">Documento Legal · LGPD &amp; Plataformas</div>
+        <h1 class="doc-title">Política de Privacidade</h1>
+        <p class="doc-updated">Última atualização: 09 de dezembro de 2026</p>
+
+        <div class="doc-callout">
+          <strong>Resumo direto:</strong> Nós respeitamos a sua privacidade. A <strong>Licuri Games</strong> não vende seus dados pessoais, não faz rastreamento invasivo entre aplicativos e coleta apenas o mínimo técnico necessário para que nossos jogos funcionem bem.
+        </div>
+
+        <section class="doc-section">
+          <h2>1. Escopo</h2>
+          <p>Esta Política de Privacidade se aplica ao site <strong>licurigames.com</strong> e aos jogos publicados pela <strong>Licuri Games</strong> na Apple App Store, Google Play e demais plataformas digitais, incluindo <em>Embarque</em> (<code>com.licurigames.embarque</code>), <em>Dominó Baiano</em> (<code>com.licurigames.domino</code>), <em>elect</em> (<code>com.licurigames.elect</code>) e futuros títulos do estúdio.</p>
+        </section>
+
+        <section class="doc-section">
+          <h2>2. Dados que podem ser processados</h2>
+          <ul>
+            <li><strong>Progresso local do jogo:</strong> fases concluídas, configurações de som e preferências ficam armazenados localmente no seu dispositivo.</li>
+            <li><strong>Jogos online (ex.: Dominó Baiano):</strong> para criar partidas multiplayer e mantê-las justas, podemos processar apelido escolhido pelo jogador, identificadores técnicos de sessão/conta de plataforma (como Game Center ou Google Play Games) e eventos de partida.</li>
+            <li><strong>Diagnóstico técnico e estabilidade:</strong> relatórios anônimos de falhas (crash logs) e modelo/sistema operacional do dispositivo fornecidos pelas lojas, usados exclusivamente para corrigir bugs.</li>
+            <li><strong>Contato voluntário:</strong> quando você nos envia um e-mail para suporte, usamos seu endereço apenas para responder à sua solicitação.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section">
+          <h2>3. O que NÃO fazemos</h2>
+          <ul>
+            <li>Não vendemos nem alugamos dados pessoais a terceiros ou corretores de dados.</li>
+            <li>Não coletamos localização precisa (GPS), contatos, fotos ou microfone.</li>
+            <li>Não exigimos cadastro com dados sensíveis para jogar títulos offline.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section">
+          <h2>4. Serviços de terceiros e lojas</h2>
+          <p>Caso algum título utilize serviços de plataforma da Apple (App Store / Game Center), Google (Google Play Services / Google Play Billing) ou infraestrutura de servidor para partidas online, o tratamento técnico de pagamentos ou autenticação segue também as políticas de privacidade dos respectivos provedores.</p>
+        </section>
+
+        <section class="doc-section">
+          <h2>5. Privacidade de crianças</h2>
+          <p>Nossos jogos não coletam intencionalmente dados pessoais identificáveis de menores de 13 anos (ou idade mínima aplicável na sua jurisdição, conforme LGPD e COPPA). Caso acredite que alguma informação foi enviada por engano, entre em contato para remoção imediata.</p>
+        </section>
+
+        <section class="doc-section">
+          <h2>6. Seus direitos e exclusão de dados</h2>
+          <p>Em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) e o GDPR, você pode solicitar acesso, correção ou exclusão de qualquer dado associado à sua conta ou mensagens enviadas à Licuri Games escrevendo para <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">contato@licurigames.com</a>.</p>
+        </section>
+      </article>
+    `;
+  }
+
+  // --- View 5: Support (in-SPA with identical Iris transition) ---
+  function renderSupportView(t, animate) {
+    if (state.lang === "en") {
+      return `
+        <article class="doc-main ${animate ? "view-enter" : ""}">
+          <button type="button" class="back-pill" data-nav="home">${t.backConsole}</button>
+          <div class="doc-eyebrow" style="margin-top:16px;">Help &amp; Contact</div>
+          <h1 class="doc-title">Support</h1>
+          <p class="doc-updated">Direct support from the people who build the games.</p>
+
+          <div class="doc-callout">
+            <strong>Support email:</strong> <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">contato@licurigames.com</a><br />
+            To help us solve it faster, please include the <strong>game title</strong> (Embarque, Dominó Baiano, or elect), your <strong>device model</strong>, and what happened.
+          </div>
+
+          <section class="doc-section">
+            <h2>Found a bug?</h2>
+            <p>Send us an email with a quick description (and a screenshot if handy). We read every message directly and ship fixes promptly.</p>
+          </section>
+
+          <section class="doc-section">
+            <h2>Purchases &amp; refunds</h2>
+            <p>All payments are handled directly by the Apple App Store or Google Play. For billing questions or refunds, please use your store account's purchase history, or email us if you need help finding the right option.</p>
+          </section>
+
+          <section class="doc-section">
+            <h2>Account &amp; data deletion</h2>
+            <p>See our <button type="button" data-nav="privacidade" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">Privacy Policy</button> or email <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">contato@licurigames.com</a> with the subject "Data deletion".</p>
+          </section>
+        </article>
+      `;
+    }
+
+    return `
+      <article class="doc-main ${animate ? "view-enter" : ""}">
+        <button type="button" class="back-pill" data-nav="home">${t.backConsole}</button>
+        <div class="doc-eyebrow" style="margin-top:16px;">Ajuda &amp; Contato</div>
+        <h1 class="doc-title">Suporte</h1>
+        <p class="doc-updated">Atendimento direto com quem faz os jogos.</p>
+
+        <div class="doc-callout">
+          <strong>E-mail de suporte:</strong> <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:700;">contato@licurigames.com</a><br />
+          Para agilizar, informe o <strong>nome do jogo</strong> (Embarque, Dominó Baiano ou elect), o <strong>modelo do aparelho</strong> e o que aconteceu.
+        </div>
+
+        <section class="doc-section">
+          <h2>Encontrou um bug?</h2>
+          <p>Mande um e-mail com uma breve descrição (e, se puder, um print da tela). Respondemos pessoalmente e colocamos correções no ar o quanto antes.</p>
+        </section>
+
+        <section class="doc-section">
+          <h2>Compras e reembolsos</h2>
+          <p>Todos os pagamentos são processados diretamente pela Apple App Store ou pelo Google Play. Para reembolsos ou problemas de cobrança, utilize o histórico de compras da sua conta na loja correspondente, ou escreva para a gente orientar o passo a passo.</p>
+        </section>
+
+        <section class="doc-section">
+          <h2>Exclusão de conta ou dados</h2>
+          <p>Consulte nossa <button type="button" data-nav="privacidade" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">Política de Privacidade</button> ou envie um e-mail para <a href="mailto:contato@licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">contato@licurigames.com</a> com o assunto "Exclusão de dados".</p>
+        </section>
+      </article>
+    `;
+  }
+
+  // --- Main Render ---
+  function render(animate = false) {
+    const t = I18N[state.lang];
     document.documentElement.lang = state.lang === "en" ? "en" : "pt-BR";
+
+    // Document title per route
+    if (state.route === "sobre") {
+      document.title = state.lang === "en" ? "About · Licuri Games" : "Sobre · Licuri Games";
+    } else if (state.route === "privacidade") {
+      document.title = state.lang === "en" ? "Privacy Policy · Licuri Games" : "Política de Privacidade · Licuri Games";
+    } else if (state.route === "suporte") {
+      document.title = state.lang === "en" ? "Support · Licuri Games" : "Suporte · Licuri Games";
+    } else if (GAME_ROUTES.includes(state.route)) {
+      document.title = `${t.carts[state.route].title} · Licuri Games`;
+    } else {
+      document.title = "Licuri Games";
+    }
 
     // Update static i18n nodes
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.dataset.i18n;
       if (t[key]) el.textContent = t[key];
+    });
+
+    // Active nav highlight
+    document.querySelectorAll("[data-nav-top]").forEach(el => {
+      const target = el.dataset.navTop;
+      const isActive = (target === "home" && (state.route === "home" || GAME_ROUTES.includes(state.route)))
+        || (target === state.route);
+      el.classList.toggle("nav-active", isActive);
     });
 
     // Update sound button
@@ -735,119 +1460,27 @@
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
 
-    // Update internal links with current lang if EN
-    document.querySelectorAll('a[href^="./privacidade.html"], a[href^="./suporte.html"]').forEach(a => {
-      const base = a.getAttribute("href").split("?")[0];
-      a.setAttribute("href", state.lang === "en" ? `${base}?lang=en` : base);
-    });
-
     const mainEl = document.getElementById("app-main");
-    mainEl.innerHTML = `
-      <section class="console-column" aria-label="Licuri Pocket">
-        <div class="console-rig">
-          <div class="seated-cart-wrap">
-            <div class="seated-cart ${state.seating ? "seating" : ""}" style="background:${curStyle.plastic};">
-              <span class="seated-cart-code">${cur.num}</span>
-              <span class="seated-cart-label">${cur.shortLabel}</span>
-              <span class="seated-cart-grip" aria-hidden="true"></span>
-            </div>
-          </div>
-
-          <div class="console-chassis">
-            <div class="console-topbar">
-              <div class="console-led-group">
-                <span class="console-led" aria-hidden="true"></span>
-                <span class="console-model">Licuri Pocket</span>
-              </div>
-              <span class="console-counter">${cur.num} / 03</span>
-            </div>
-
-            <div class="console-bezel">
-              <div class="console-screen">
-                ${renderScreen(t)}
-              </div>
-            </div>
-
-            <div class="console-controls">
-              <div class="dpad-well">
-                <button type="button" id="hw-prev" class="dpad-key" aria-label="Cartucho anterior">‹</button>
-                <button type="button" id="hw-next" class="dpad-key" aria-label="Próximo cartucho">›</button>
-              </div>
-
-              <div class="speaker-grille" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <span></span><span></span><span></span>
-              </div>
-
-              <div class="action-pair">
-                <div class="action-slot">
-                  <button type="button" id="hw-b" class="nut-btn nut-btn-amber" aria-label="Botão B: ${cur.btnB}">B</button>
-                  <span class="action-caption">${cur.btnB}</span>
-                </div>
-                <div class="action-slot raised">
-                  <button type="button" id="hw-a" class="nut-btn nut-btn-gold" aria-label="Botão A: ${cur.btnA}">A</button>
-                  <span class="action-caption">${cur.btnA}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="controls-hint">${cur.hint}</p>
-      </section>
-
-      <section class="editorial-column">
-        <div>
-          <div class="game-meta">${cur.meta}</div>
-          <h1 class="game-title">${cur.title}</h1>
-          <p class="game-desc">${cur.desc}</p>
-          <div class="game-actions">
-            <a class="primary-cta" href="${cur.ctaHref}">
-              <span>${cur.cta}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <span class="store-note">${state.cart === "licuri" ? "contato@licurigames.com" : t.storesSoon}</span>
-          </div>
-        </div>
-
-        <div class="shelf-section">
-          <div class="shelf-header">
-            <span>${t.shelfTitle}</span>
-            <span>${t.shelfKeys}</span>
-          </div>
-          <div class="shelf-grid">
-            ${CART_ORDER.map(id => {
-              const c = t.carts[id];
-              const s = CART_STYLE[id];
-              const inserted = state.cart === id;
-              return `
-                <button
-                  type="button"
-                  data-cart="${id}"
-                  class="cart-item ${inserted ? "inserted" : ""}"
-                  style="background:${s.plastic}; box-shadow: inset 0 2px 0 rgba(255,240,191,0.36), 0 6px 0 ${s.dark}, 0 10px 16px rgba(46,35,29,0.14);"
-                  aria-pressed="${inserted}"
-                >
-                  <div class="cart-top">
-                    <span class="cart-num">${c.num}</span>
-                    <div class="cart-ridges" aria-hidden="true"><span></span><span></span></div>
-                  </div>
-                  <div class="cart-sticker" style="background:${s.labelBg};">
-                    <div class="cart-art">${CART_ART[id]}</div>
-                    <span class="cart-label" style="color:${s.labelFg};">${c.shortLabel}</span>
-                  </div>
-                  ${inserted ? `<div class="cart-status">${t.inConsole}</div>` : ""}
-                </button>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      </section>
-    `;
+    if (state.route === "sobre") {
+      mainEl.innerHTML = renderAboutView(t, animate);
+    } else if (state.route === "privacidade") {
+      mainEl.innerHTML = renderPrivacyView(t, animate);
+    } else if (state.route === "suporte") {
+      mainEl.innerHTML = renderSupportView(t, animate);
+    } else if (GAME_ROUTES.includes(state.route)) {
+      mainEl.innerHTML = renderGameView(t, state.route, animate);
+    } else {
+      mainEl.innerHTML = renderHomeView(t, animate);
+    }
 
     wireMainEvents();
   }
 
   function wireMainEvents() {
+    document.querySelectorAll("#app-main [data-nav]").forEach(btn => {
+      btn.addEventListener("click", (ev) => navigateTo(btn.dataset.nav, ev));
+    });
+
     document.querySelectorAll("[data-cart]").forEach(btn => {
       btn.addEventListener("click", () => switchCart(btn.dataset.cart));
     });
@@ -875,22 +1508,30 @@
     const replay = document.getElementById("mini-replay");
     if (replay) {
       replay.addEventListener("click", () => {
-        if (state.cart === "embarque") state.embarque = freshEmbarque();
-        else if (state.cart === "domino") state.domino = freshDomino();
-        else if (state.cart === "elect") state.elect = freshElect();
+        const activeGame = GAME_ROUTES.includes(state.route) ? state.route : state.cart;
+        if (activeGame === "embarque") state.embarque = freshEmbarque();
+        else if (activeGame === "domino") state.domino = freshDomino();
+        else if (activeGame === "elect") state.elect = freshElect();
         playSfx("cart");
-        render();
+        render(false);
       });
     }
   }
 
-  // Global header controls
+  // --- Wire Static Shell Events ---
+  document.querySelectorAll("[data-nav-shell]").forEach(el => {
+    el.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      navigateTo(el.dataset.navShell, ev);
+    });
+  });
+
   const soundToggle = document.getElementById("sound-toggle");
   if (soundToggle) {
     soundToggle.addEventListener("click", () => {
       soundOn = !soundOn;
       if (soundOn) playSfx("chime");
-      render();
+      render(false);
     });
   }
 
@@ -901,11 +1542,19 @@
       state.lang = nextLang;
       localStorage.setItem("licuri_lang", nextLang);
       playSfx("click");
-      render();
+      render(false);
     });
   });
 
+  window.addEventListener("hashchange", () => {
+    const next = parseRouteFromHash();
+    if (next !== state.route && !state.transitioning) {
+      navigateTo(next, null, false);
+    }
+  });
+
   window.addEventListener("keydown", (e) => {
+    if (state.route !== "home") return;
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (e.key === "ArrowRight") stepCart(1);
     else if (e.key === "ArrowLeft") stepCart(-1);
@@ -913,5 +1562,5 @@
     else if (e.key === "b" || e.key === "B") triggerButtonB();
   });
 
-  render();
+  render(true);
 })();

@@ -26,8 +26,10 @@
       </a>
 
       <nav class="header-nav" aria-label="Navegação principal">
-        <a href="./index.html" class="nav-hide-mobile" id="nav-home">Início</a>
-        <a href="./privacidade.html" class="nav-hide-mobile" id="nav-privacy">Privacidade</a>
+        <a href="./index.html" class="nav-hide-mobile" id="nav-home">Jogos</a>
+        <a href="./index.html#/sobre" class="nav-hide-mobile" id="nav-about">Sobre</a>
+        <a href="./index.html#/privacidade" class="nav-hide-mobile" id="nav-privacy">Privacidade</a>
+        <a href="./suporte.html" class="nav-hide-mobile nav-active" id="nav-support">Suporte</a>
         <div class="lang-toggle" role="group" aria-label="Idioma">
           <button type="button" data-lang="pt" class="active">PT</button>
           <span aria-hidden="true">/</span>
@@ -56,7 +58,7 @@
 
         <section class="doc-section">
           <h2>Compras e reembolsos</h2>
-          <p>Todos os pagamentos são processados diretamente pela Apple App Store ou pelo Google Play. Para reembolsos ou problemas de cobrança, utilize o histórico de compras da sua conta na loja correspondente — ou escreva para a gente orientar o passo a passo.</p>
+          <p>Todos os pagamentos são processados diretamente pela Apple App Store ou pelo Google Play. Para reembolsos ou problemas de cobrança, utilize o histórico de compras da sua conta na loja correspondente, ou escreva para a gente orientar o passo a passo.</p>
         </section>
 
         <section class="doc-section">
@@ -84,7 +86,7 @@
 
         <section class="doc-section">
           <h2>Purchases &amp; refunds</h2>
-          <p>All payments are handled directly by the Apple App Store or Google Play. For billing questions or refunds, please use your store account's purchase history — or email us and we will gladly guide you.</p>
+          <p>All payments are handled directly by the Apple App Store or Google Play. For billing questions or refunds, please use your store account's purchase history, or email us if you need help finding the right option.</p>
         </section>
 
         <section class="doc-section">
@@ -117,16 +119,19 @@
         document.title = lang === "en" ? "Support · Licuri Games" : "Suporte · Licuri Games";
         document.getElementById("doc-pt").hidden = lang !== "pt";
         document.getElementById("doc-en").hidden = lang !== "en";
-        document.getElementById("nav-home").textContent = lang === "en" ? "Home" : "Início";
+        document.getElementById("nav-home").textContent = lang === "en" ? "Games" : "Jogos";
+        document.getElementById("nav-about").textContent = lang === "en" ? "About" : "Sobre";
         document.getElementById("nav-privacy").textContent = lang === "en" ? "Privacy" : "Privacidade";
+        document.getElementById("nav-support").textContent = lang === "en" ? "Support" : "Suporte";
         document.getElementById("footer-origin").textContent = lang === "en" ? "Licuri Games · Salvador, Brazil" : "Licuri Games · Salvador, Bahia";
-        document.getElementById("footer-home").textContent = lang === "en" ? "Home" : "Início";
+        document.getElementById("footer-home").textContent = lang === "en" ? "Games" : "Jogos";
         document.getElementById("footer-privacy").textContent = lang === "en" ? "Privacy Policy" : "Política de Privacidade";
         const suffix = lang === "en" ? "?lang=en" : "";
         document.getElementById("nav-home").href = "./index.html" + suffix;
-        document.getElementById("nav-privacy").href = "./privacidade.html" + suffix;
+        document.getElementById("nav-about").href = "./index.html" + suffix + "#/sobre";
+        document.getElementById("nav-privacy").href = "./index.html" + suffix + "#/privacidade";
         document.getElementById("footer-home").href = "./index.html" + suffix;
-        document.getElementById("footer-privacy").href = "./privacidade.html" + suffix;
+        document.getElementById("footer-privacy").href = "./index.html" + suffix + "#/privacidade";
 
         document.querySelectorAll(".lang-toggle button").forEach(b => {
           b.classList.toggle("active", b.dataset.lang === lang);

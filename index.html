@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Licuri Games</title>
-  <meta name="description" content="Licuri Games — Produtora independente brasileira de jogos mobile." />
+  <meta name="description" content="Licuri Games: produtora independente brasileira de jogos." />
   <meta property="og:title" content="Licuri Games" />
-  <meta property="og:description" content="Produtora independente brasileira de jogos mobile — Embarque, Dominó Baiano e elect." />
+  <meta property="og:description" content="Produtora independente brasileira de jogos: Embarque, Dominó Baiano e elect." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://licurigames.com/" />
   <meta name="theme-color" content="#2E6E52" />
@@ -19,7 +19,7 @@
 <body>
   <div class="page-wrap">
     <header class="site-header">
-      <a href="./index.html" class="brand-lockup" aria-label="Licuri Games">
+      <a href="#/" class="brand-lockup" data-nav-shell="home" aria-label="Licuri Games">
         <span class="brand-mark" aria-hidden="true">
           <img src="./assets/licuri-logo.svg" alt="" width="52" height="52" />
         </span>
@@ -30,8 +30,10 @@
       </a>
 
       <nav class="header-nav" aria-label="Navegação principal">
-        <a href="./privacidade.html" class="nav-hide-mobile" data-i18n="navPrivacy">Privacidade</a>
-        <a href="./suporte.html" class="nav-hide-mobile" data-i18n="navSupport">Suporte</a>
+        <button type="button" class="nav-link-btn nav-hide-mobile" data-nav-shell="home" data-nav-top="home" data-i18n="navGames">Jogos</button>
+        <button type="button" class="nav-link-btn" data-nav-shell="sobre" data-nav-top="sobre" data-i18n="navAbout">Sobre</button>
+        <button type="button" class="nav-link-btn nav-hide-mobile" data-nav-shell="privacidade" data-nav-top="privacidade" data-i18n="navPrivacy">Privacidade</button>
+        <button type="button" class="nav-link-btn nav-hide-mobile" data-nav-shell="suporte" data-nav-top="suporte" data-i18n="navSupport">Suporte</button>
         <button type="button" id="sound-toggle" class="sound-btn" aria-pressed="true">
           <span class="sound-dot" aria-hidden="true"></span>
           <span id="sound-label">Som</span>
@@ -44,13 +46,14 @@
       </nav>
     </header>
 
-    <main id="app-main" class="hero-grid" aria-live="polite"></main>
+    <main id="app-main" aria-live="polite"></main>
 
     <footer class="site-footer">
       <span data-i18n="footerOrigin">Licuri Games · Salvador, Bahia</span>
       <div class="footer-links">
-        <a href="./privacidade.html" data-i18n="footerPrivacy">Política de Privacidade</a>
-        <a href="./suporte.html" data-i18n="footerSupport">Suporte</a>
+        <button type="button" data-nav-shell="sobre" data-i18n="footerAbout">Sobre</button>
+        <button type="button" data-nav-shell="privacidade" data-i18n="footerPrivacy">Política de Privacidade</button>
+        <button type="button" data-nav-shell="suporte" data-i18n="footerSupport">Suporte</button>
         <a href="mailto:contato@licurigames.com">contato@licurigames.com</a>
       </div>
     </footer>
