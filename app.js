@@ -132,12 +132,21 @@
     home: logoASvg(true),
     sobre: logoASvg(true),
     gatejam: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <rect x="12" y="34" width="96" height="46" rx="18" fill="#FBF4E4"/>
-      <rect x="24" y="46" width="20" height="16" rx="5" fill="#D98C2B"/>
-      <rect x="50" y="46" width="20" height="16" rx="5" fill="#D98C2B"/>
-      <rect x="76" y="46" width="22" height="16" rx="5" fill="#2E6E52"/>
-      <circle cx="34" cy="82" r="10" fill="#2E231D" stroke="#FBF4E4" stroke-width="3"/>
-      <circle cx="86" cy="82" r="10" fill="#2E231D" stroke="#FBF4E4" stroke-width="3"/>
+      <rect x="14" y="16" width="92" height="38" rx="14" fill="#1B242F" stroke="#FFFDF5" stroke-width="3.5"/>
+      <circle cx="34" cy="34" r="8.5" fill="#E5483F"/>
+      <circle cx="34" cy="24" r="5.5" fill="#F78781"/>
+      <circle cx="86" cy="34" r="8.5" fill="#2E7CE0"/>
+      <circle cx="86" cy="24" r="5.5" fill="#7AB5F7"/>
+      <circle cx="60" cy="40" r="10" fill="#F5C431"/>
+      <circle cx="60" cy="28" r="6.5" fill="#FFE58A"/>
+      <rect x="12" y="52" width="32" height="7" rx="3.5" fill="#FFFDF5"/>
+      <rect x="76" y="52" width="32" height="7" rx="3.5" fill="#FFFDF5"/>
+      <circle cx="44" cy="55.5" r="7" fill="#1D3F6E" stroke="#FFFDF5" stroke-width="2.5"/>
+      <circle cx="44" cy="55.5" r="3.2" fill="#34B25A"/>
+      <circle cx="76" cy="55.5" r="7" fill="#1D3F6E" stroke="#FFFDF5" stroke-width="2.5"/>
+      <circle cx="76" cy="55.5" r="3.2" fill="#34B25A"/>
+      <rect x="36" y="72" width="48" height="30" rx="10" fill="#F7C229" stroke="#FFFDF5" stroke-width="3"/>
+      <path d="M60 77 L70 88 L64 88 L64 96 L56 96 L56 88 L50 88 Z" fill="#FFFDF5"/>
     </svg>`,
     domino: `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <rect x="14" y="34" width="92" height="52" rx="14" fill="#FBF4E4"/>
@@ -205,13 +214,19 @@
   // --- Cartridge Sticker Mini Art ---
   const CART_ART = {
     gatejam: `<svg viewBox="0 0 90 50" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <rect x="8" y="10" width="74" height="28" rx="10" fill="#D98C2B"/>
-      <path d="M18 14 H64" stroke="#FFF0BF" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
-      <rect x="16" y="18" width="16" height="11" rx="3.5" fill="#FBF4E4"/>
-      <rect x="36" y="18" width="16" height="11" rx="3.5" fill="#FBF4E4"/>
-      <rect x="56" y="18" width="18" height="11" rx="3.5" fill="#FBF4E4"/>
-      <circle cx="24" cy="39" r="6" fill="#2E231D" stroke="#FBF4E4" stroke-width="2"/>
-      <circle cx="66" cy="39" r="6" fill="#2E231D" stroke="#FBF4E4" stroke-width="2"/>
+      <rect width="90" height="50" rx="10" fill="#1D3F6E"/>
+      <rect x="12" y="5" width="66" height="22" rx="8" fill="#1B242F"/>
+      <circle cx="27" cy="14" r="5" fill="#E5483F"/>
+      <circle cx="45" cy="17" r="6" fill="#F5C431"/>
+      <circle cx="63" cy="14" r="5" fill="#2E7CE0"/>
+      <rect x="8" y="26" width="24" height="4" rx="2" fill="#FFFDF5"/>
+      <rect x="58" y="26" width="24" height="4" rx="2" fill="#FFFDF5"/>
+      <circle cx="33" cy="28" r="4.5" fill="#1D3F6E" stroke="#FFFDF5" stroke-width="1.8"/>
+      <circle cx="33" cy="28" r="2.1" fill="#34B25A"/>
+      <circle cx="57" cy="28" r="4.5" fill="#1D3F6E" stroke="#FFFDF5" stroke-width="1.8"/>
+      <circle cx="57" cy="28" r="2.1" fill="#34B25A"/>
+      <rect x="26" y="34" width="38" height="12" rx="5" fill="#F7C229"/>
+      <path d="M45 36 L50 41 L47 41 L47 44 L43 44 L43 41 L40 41 Z" fill="#183661"/>
     </svg>`,
     domino: `<svg viewBox="0 0 90 50" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <rect x="13" y="9" width="64" height="32" rx="9" fill="#2E6E52"/>
@@ -542,7 +557,7 @@
   };
 
   const CART_STYLE = {
-    gatejam:  { plastic: "#D98C2B", dark: "#A86216", labelBg: "#FBF4E4", labelFg: "#2E231D" },
+    gatejam:  { plastic: "#244E87", dark: "#132B4D", labelBg: "#FBF4E4", labelFg: "#183661" },
     domino:   { plastic: "#357D5D", dark: "#1E4D38", labelBg: "#FBF4E4", labelFg: "#2E231D" },
     elect:    { plastic: "#BE6F1D", dark: "#864A0E", labelBg: "#FBF4E4", labelFg: "#2E231D" },
     licuri:   { plastic: "#EBB138", dark: "#B47A14", labelBg: "#2E231D", labelFg: "#FBF4E4" }
@@ -551,7 +566,7 @@
   const ROUTE_THEME = {
     home:        { bg: "#2E6E52", emblem: "home" },
     sobre:       { bg: "#2E6E52", emblem: "sobre" },
-    gatejam:     { bg: "#D98C2B", emblem: "gatejam" },
+    gatejam:     { bg: "#1D3F6E", emblem: "gatejam" },
     domino:      { bg: "#2E6E52", emblem: "domino" },
     elect:       { bg: "#BE6F1D", emblem: "elect" },
     privacidade: { bg: "#2E231D", emblem: "privacidade" },
