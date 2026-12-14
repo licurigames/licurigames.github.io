@@ -1560,6 +1560,7 @@
   // --- Wire Static Shell Events ---
   document.querySelectorAll("[data-nav-shell]").forEach(el => {
     el.addEventListener("click", (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
       ev.preventDefault();
       navigateTo(el.dataset.navShell, ev);
     });

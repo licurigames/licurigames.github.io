@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Política de Privacidade · Licuri Games</title>
   <meta name="description" content="Política de Privacidade oficial dos jogos e site da Licuri Games (PT / EN)." />
+  <link rel="canonical" href="https://licurigames.com/privacidade.html" />
   <meta name="theme-color" content="#2E6E52" />
   <meta name="google-adsense-account" content="ca-pub-4964991057456467" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4964991057456467" crossorigin="anonymous"></script>
@@ -17,7 +18,7 @@
 <body>
   <div class="page-wrap">
     <header class="site-header">
-      <a href="./index.html" class="brand-lockup" aria-label="Licuri Games">
+      <a href="./" class="brand-lockup" aria-label="Licuri Games">
         <span class="brand-mark" aria-hidden="true">
           <img src="./assets/licuri-logo.svg" alt="" width="52" height="52" />
         </span>
@@ -28,10 +29,10 @@
       </a>
 
       <nav class="header-nav" aria-label="Navegação principal">
-        <a href="./index.html" class="nav-hide-mobile" id="nav-home">Jogos</a>
-        <a href="./index.html#/sobre" class="nav-hide-mobile" id="nav-about">Sobre</a>
+        <a href="./" class="nav-hide-mobile" id="nav-home">Jogos</a>
+        <a href="./sobre.html" id="nav-about">Sobre</a>
         <a href="./privacidade.html" class="nav-hide-mobile nav-active" id="nav-privacy">Privacidade</a>
-        <a href="./index.html#/suporte" class="nav-hide-mobile" id="nav-support">Suporte</a>
+        <a href="./suporte.html" class="nav-hide-mobile" id="nav-support">Suporte</a>
         <div class="lang-toggle" role="group" aria-label="Idioma">
           <button type="button" data-lang="pt" class="active">PT</button>
           <span aria-hidden="true">/</span>
@@ -43,7 +44,7 @@
     <main class="doc-main">
       <!-- PORTUGUESE -->
       <article id="doc-pt">
-        <a href="./index.html" class="back-link">← Voltar para Licuri Games</a>
+        <a href="./" class="back-link">← Voltar para Licuri Games</a>
         <div class="doc-eyebrow">Documento Legal · LGPD &amp; Plataformas</div>
         <h1 class="doc-title">Política de Privacidade</h1>
         <p class="doc-updated">Última atualização: 10 de dezembro de 2026</p>
@@ -101,7 +102,7 @@
 
       <!-- ENGLISH -->
       <article id="doc-en" hidden>
-        <a href="./index.html?lang=en" class="back-link">← Back to Licuri Games</a>
+        <a href="./?lang=en" class="back-link">← Back to Licuri Games</a>
         <div class="doc-eyebrow">Legal Document · App Store &amp; Google Play</div>
         <h1 class="doc-title">Privacy Policy</h1>
         <p class="doc-updated">Last updated: December 10, 2026</p>
@@ -161,7 +162,8 @@
     <footer class="site-footer">
       <span id="footer-origin">Licuri Games · Salvador, Bahia</span>
       <div class="footer-links">
-        <a href="./index.html" id="footer-home">Início</a>
+        <a href="./" id="footer-home">Jogos</a>
+        <a href="./sobre.html" id="footer-about">Sobre</a>
         <a href="./suporte.html" id="footer-support">Suporte</a>
         <a href="mailto:licurigames@gmail.com">licurigames@gmail.com</a>
       </div>
@@ -187,13 +189,15 @@
         document.getElementById("nav-support").textContent = lang === "en" ? "Support" : "Suporte";
         document.getElementById("footer-origin").textContent = lang === "en" ? "Licuri Games · Salvador, Brazil" : "Licuri Games · Salvador, Bahia";
         document.getElementById("footer-home").textContent = lang === "en" ? "Games" : "Jogos";
+        document.getElementById("footer-about").textContent = lang === "en" ? "About" : "Sobre";
         document.getElementById("footer-support").textContent = lang === "en" ? "Support" : "Suporte";
         const suffix = lang === "en" ? "?lang=en" : "";
-        document.getElementById("nav-home").href = "./index.html" + suffix;
-        document.getElementById("nav-about").href = "./index.html" + suffix + "#/sobre";
-        document.getElementById("nav-support").href = "./index.html" + suffix + "#/suporte";
-        document.getElementById("footer-home").href = "./index.html" + suffix;
-        document.getElementById("footer-support").href = "./index.html" + suffix + "#/suporte";
+        document.getElementById("nav-home").href = "./" + suffix;
+        document.getElementById("nav-about").href = "./sobre.html" + suffix;
+        document.getElementById("nav-support").href = "./suporte.html" + suffix;
+        document.getElementById("footer-home").href = "./" + suffix;
+        document.getElementById("footer-about").href = "./sobre.html" + suffix;
+        document.getElementById("footer-support").href = "./suporte.html" + suffix;
 
         document.querySelectorAll(".lang-toggle button").forEach(b => {
           b.classList.toggle("active", b.dataset.lang === lang);
