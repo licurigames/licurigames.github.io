@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-title-pt="Como garantimos que todo nível tem solução | Licuri Games" data-title-en="How we make sure every level can be solved | Licuri Games">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como garantimos que todo nível tem solução | Licuri Games</title>
+  <meta name="description" content="Por dentro do Gate Jam!: o programa que resolve cada nível antes de ele ser publicado e como medimos a dificuldade." />
+  <link rel="canonical" href="https://licurigames.com/como-verificamos-os-niveis.html" />
+  <meta property="og:title" content="Como garantimos que todo nível tem solução" />
+  <meta property="og:site_name" content="Licuri Games" />
+  <meta property="og:description" content="Por dentro do Gate Jam!: o programa que resolve cada nível antes de ele ser publicado e como medimos a dificuldade." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://licurigames.com/como-verificamos-os-niveis.html" />
+  <meta property="og:image" content="https://gatejam.licurigames.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#2E6E52" />
+  <meta name="google-adsense-account" content="ca-pub-4964991057456467" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4964991057456467" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="site-header">
+      <a href="./" class="brand-lockup" aria-label="Licuri Games">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./assets/licuri-logo.svg" alt="" width="52" height="52" />
+        </span>
+        <span>
+          <span class="brand-word-main" style="display:block;">LICURI</span>
+          <span class="brand-word-sub" style="display:block;">GAMES</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="./" class="nav-hide-mobile"><span data-l="pt">Jogos</span><span data-l="en">Games</span></a>
+        <a href="./sobre.html"><span data-l="pt">Sobre</span><span data-l="en">About</span></a>
+        <a href="./privacidade.html" class="nav-hide-mobile"><span data-l="pt">Privacidade</span><span data-l="en">Privacy</span></a>
+        <a href="./suporte.html" class="nav-hide-mobile"><span data-l="pt">Suporte</span><span data-l="en">Support</span></a>
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" class="active">PT</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="doc-main">
+      <article data-l="pt">
+        <a href="./" class="back-link">← Voltar para Licuri Games</a>
+        <h1 class="doc-title">Como garantimos que todo nível tem solução</h1>
+        <p class="doc-updated">Por dentro do Gate Jam! · 30 de dezembro de 2026</p>
+        <section class="doc-section">
+          <h2>O problema: sortear um nível é fácil, sortear um nível justo não é</h2>
+          <p>Dá para espalhar vinte veículos num pátio e embaralhar uma fila de passageiros em um instante. Boa parte do que sai desse sorteio é impossível: dois veículos que se bloqueiam para sempre, ou uma fila que enche as vagas antes de a cor certa aparecer.</p>
+          <p>Quem perde num nível assim acha que errou. Não errou: não havia como acertar. Por isso, no Gate Jam!, nenhum nível é publicado sem uma solução conhecida.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Primeiro, ninguém pode se bloquear em círculo</h2>
+          <p>Os veículos só saem; nunca andam dentro do pátio. Isso permite calcular, uma vez só, quem está no caminho de quem. Se A bloqueia B e B bloqueia A, o gerador vira um deles, muda o ângulo ou retira um veículo até o círculo sumir. Sem círculos, sempre existe uma ordem que esvazia o pátio.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Depois, um programa joga o nível até o fim</h2>
+          <p>Esvaziar o pátio não basta: é preciso haver vaga e passageiro da cor certa em cada momento. Então um programa experimenta as jogadas possíveis, uma a uma. Quando um caminho termina em vagas cheias e ninguém embarcando, ele volta atrás e tenta outro, lembrando das situações que já deram errado para não repeti-las.</p>
+          <p>Se ele encontra uma sequência que embarca todo mundo, sem a vaga extra e sem desfazer, o nível tem solução. Se não encontra, o nível é descartado.</p>
+          <p>O jogo é determinístico: as mesmas jogadas dão sempre o mesmo resultado. É isso que faz a prova valer para você, e não só para o programa. A solução não vai junto com o jogo; ela fica com a gente.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Ter solução não quer dizer ser bom</h2>
+          <p>Um nível pode ter uma única saída, tão escondida que só um computador acharia. Para evitar isso, usamos também jogadores simulados que só enxergam o que está na tela. Um deles erra de propósito: às vezes planeja, às vezes age por impulso, como qualquer pessoa.</p>
+          <p>A parcela de tentativas que ele vence define o tipo do nível:</p><table class="doc-table"><caption>Vitórias por tentativa do jogador simulado, do nível 41 em diante</caption><thead><tr><th scope="col">Tipo</th><th scope="col">Vitórias</th></tr></thead><tbody><tr><td>Respiro</td><td>85% ou mais</td></tr><tr><td>Normal</td><td>45% a 80%</td></tr><tr><td>Difícil</td><td>25% a 45%</td></tr><tr><td>Muito difícil</td><td>12% a 25%</td></tr></tbody></table><p>Do nível 41 em diante, cada grupo de dez níveis tem pelo menos um respiro, e nunca há dois muito difíceis seguidos.</p>
+        </section>
+        <section class="doc-section">
+          <h2>A cada mudança, tudo é conferido de novo</h2>
+          <p>Mexer numa regra pode quebrar um nível antigo. Por isso, sempre que o jogo muda, um teste automático refaz a solução guardada de todos os níveis, jogada por jogada, e confere se há exatamente um assento para cada passageiro.</p>
+        </section>
+        <section class="doc-section">
+          <h2>O que ainda não sabemos</h2>
+          <p>O jogador simulado é uma aproximação. Ele não se cansa, não se distrai e não tem um dia ruim. Se algum nível parecer injusto, conte para a gente no <a class="text-link" href="./suporte.html">suporte</a>, com o número dele. A solução existe, mas a dificuldade pode ser revista.</p>
+          <p><a class="text-link" href="https://gatejam.licurigames.com">Jogar Gate Jam!</a> ou <a class="text-link" href="./gatejam.html">ler o guia</a>.</p>
+        </section>
+      </article>
+      <article data-l="en">
+        <a href="./" class="back-link">← Back to Licuri Games</a>
+        <h1 class="doc-title">How we make sure every level can be solved</h1>
+        <p class="doc-updated">Inside Gate Jam! · December 30, 2026</p>
+        <section class="doc-section">
+          <h2>The problem: rolling a level is easy, rolling a fair one is not</h2>
+          <p>Scattering twenty vehicles over a lot and shuffling a line of passengers takes an instant. Much of what comes out is impossible: two vehicles blocking each other forever, or a line that fills every bay before the right color shows up.</p>
+          <p>Whoever loses a level like that thinks they made a mistake. They did not: there was no right answer. That is why no Gate Jam! level is published without a known solution.</p>
+        </section>
+        <section class="doc-section">
+          <h2>First, nobody may block in a circle</h2>
+          <p>Vehicles only leave; they never move around inside the lot. That lets us work out, just once, who stands in whose way. If A blocks B and B blocks A, the generator flips one, changes its angle, or removes a vehicle until the circle is gone. Without circles, some order always empties the lot.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Then a program plays the level to the end</h2>
+          <p>Emptying the lot is not enough: there must be a free bay and passengers of the right color at every step. So a program tries the possible moves one by one. When a path ends with full bays and nobody boarding, it backs up and tries another, remembering the situations that already failed.</p>
+          <p>If it finds a sequence that boards everyone, without the extra bay and without undo, the level is solvable. If it does not, the level is thrown away.</p>
+          <p>The game is deterministic: the same moves always give the same result. That is what makes the proof hold for you, not just for the program. The solution does not ship with the game; it stays with us.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Solvable does not mean good</h2>
+          <p>A level may have a single way out, so well hidden that only a computer would find it. To avoid that, we also use simulated players who see only what is on the screen. One of them fails on purpose: sometimes it plans, sometimes it acts on impulse, like anyone.</p>
+          <p>The share of attempts it wins sets the type of the level:</p><table class="doc-table"><caption>Wins per attempt by the simulated player, from level 41 on</caption><thead><tr><th scope="col">Type</th><th scope="col">Wins</th></tr></thead><tbody><tr><td>Breather</td><td>85% or more</td></tr><tr><td>Normal</td><td>45% to 80%</td></tr><tr><td>Hard</td><td>25% to 45%</td></tr><tr><td>Very hard</td><td>12% to 25%</td></tr></tbody></table><p>From level 41 on, every group of ten levels has at least one breather, and two very hard levels never come in a row.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Every change is checked again</h2>
+          <p>Changing a rule can break an old level. So whenever the game changes, an automatic test replays the stored solution of every level, move by move, and checks that there is exactly one seat for each passenger.</p>
+        </section>
+        <section class="doc-section">
+          <h2>What we still do not know</h2>
+          <p>The simulated player is an approximation. It does not get tired or distracted, and it never has a bad day. If a level feels unfair, tell us through <a class="text-link" href="./suporte.html">support</a>, with its number. The solution exists, but the difficulty can be revised.</p>
+          <p><a class="text-link" href="https://gatejam.licurigames.com">Play Gate Jam!</a> or <a class="text-link" href="./gatejam.html">read the guide</a>.</p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span><span data-l="pt">Licuri Games · Salvador, Bahia</span><span data-l="en">Licuri Games · Salvador, Brazil</span></span>
+      <div class="footer-links">
+        <a href="./"><span data-l="pt">Jogos</span><span data-l="en">Games</span></a>
+        <a href="./gatejam.html">Gate Jam!</a>
+        <a href="./novidades.html"><span data-l="pt">Novidades</span><span data-l="en">What is new</span></a>
+        <a href="./privacidade.html"><span data-l="pt">Política de Privacidade</span><span data-l="en">Privacy Policy</span></a>
+        <a href="./suporte.html"><span data-l="pt">Suporte</span><span data-l="en">Support</span></a>
+        <a href="mailto:licurigames@gmail.com">licurigames@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+  <script src="./page.js"></script>
+</body>
+</html>

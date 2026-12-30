@@ -31,7 +31,7 @@
       "image": "https://gatejam.licurigames.com/og-image.png",
       "description": "Quebra-cabeça de lógica sobre liberar um pátio congestionado e embarcar passageiros pela cor certa. Todo nível tem solução comprovada.",
       "genre": ["Puzzle", "Logic"],
-      "gamePlatform": ["Web browser", "Android", "iOS"],
+      "gamePlatform": ["Web browser"],
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any",
       "inLanguage": ["pt-BR", "en", "es"],
@@ -72,7 +72,7 @@
       <!-- PORTUGUESE -->
       <article id="doc-pt">
         <a href="./" class="back-link">← Voltar para Licuri Games</a>
-        <div class="doc-eyebrow">Quebra-cabeça · Web, Android e iOS</div>
+        <div class="doc-eyebrow">Quebra-cabeça · Web</div>
         <h1 class="doc-title">Gate Jam!</h1>
         <p class="doc-updated">Estacione na ordem certa, abra o portão e embarque cada passageiro pela cor. Mais de 100 níveis com solução comprovada.</p>
 
@@ -93,25 +93,28 @@
             <li><strong>Planeje a ordem:</strong> se todas as vagas ficarem ocupadas por veículos sem passageiros compatíveis na esteira, o pátio trava. Pense nos bloqueios do pátio e nas cores que vêm logo atrás na fila.</li>
             <li><strong>Acessibilidade para daltônicos:</strong> além das cores vibrantes, cada cor traz um símbolo geométrico exclusivo no teto dos veículos e nos passageiros, facilitando a leitura tanto no modo Dia quanto no modo Noite.</li>
           </ul>
+          <div class="shots">
+            <figure class="shot"><img src="./assets/jogos/gatejam-dia.webp" width="780" height="1560" loading="lazy" alt="Nível 34 no modo dia, com três veículos embarcando nas vagas" /><figcaption>Nível 34, modo dia: três vagas ocupadas; o número é quantos lugares faltam</figcaption></figure>
+            <figure class="shot"><img src="./assets/jogos/gatejam-noite.webp" width="780" height="1560" loading="lazy" alt="Nível 84 no modo noite, com um veículo a caminho das vagas" /><figcaption>Nível 84, modo noite: o próximo já vem pela pista</figcaption></figure>
+          </div>
         </section>
 
         <section class="doc-section">
           <h2>Peças especiais ao longo da progressão</h2>
           <p>Conforme você avança pelos níveis, novos elementos entram aos poucos para criar desafios variados sem quebrar a lógica do jogo:</p>
-          <ul>
-            <li><strong>Contêineres:</strong> guardam uma sequência fechada de veículos dentro. Assim que o veículo da frente sai para a vaga, o próximo emerge da porta automaticamente.</li>
-            <li><strong>Veículos cobertos (?):</strong> começam cobertos por uma lona cinza enquanto estão bloqueados. Assim que o caminho à frente fica livre, a lona se abre e revela a cor real antes de você precisar decidir.</li>
-            <li><strong>Veículos bicolores:</strong> vans e ônibus divididos em duas cores distintas. Ocupam apenas uma vaga, embarcam passageiros das duas cores em paralelo e só partem quando ambas as metades ficam cheias.</li>
-          </ul>
+          <figure class="piece"><img src="./assets/jogos/gatejam-conteiner.webp" width="1080" height="720" loading="lazy" alt="Contêiner com o número 2 no teto e um carro amarelo à frente da porta" /><figcaption><strong>Contêiner (a partir do nível 11)</strong>Guarda uma sequência fixa de veículos. O próximo espera à frente da porta; quando ele sai, o seguinte aparece. O número no teto diz quantos ainda estão dentro, mas não as cores. Vazio, o contêiner se recolhe para o chão e deixa passar quem estava atrás.</figcaption></figure>
+          <figure class="piece"><img src="./assets/jogos/gatejam-cobertos.webp" width="1080" height="720" loading="lazy" alt="Duas vans cinza com ponto de interrogação entre veículos coloridos" /><figcaption><strong>Veículo coberto (a partir do nível 18)</strong>Fica cinza, com um “?”, enquanto algo bloqueia o caminho dele. Assim que o caminho abre, a cor aparece. Você nunca toca às cegas: só perde a chance de planejar com antecedência.</figcaption></figure>
+          <figure class="piece"><img src="./assets/jogos/gatejam-bicolor.webp" width="1080" height="720" loading="lazy" alt="Van metade roxa e metade vermelha no pátio" /><figcaption><strong>Veículo bicolor (a partir do nível 34)</strong>Metade dos lugares é de uma cor, metade da outra. Ocupa uma vaga só, mas só parte quando as duas metades enchem.</figcaption></figure>
+          <figure class="piece"><img src="./assets/jogos/gatejam-engatados.webp" width="1080" height="720" loading="lazy" alt="Carro laranja e carro amarelo presos por um engate triangular" /><figcaption><strong>Par engatado (a partir do nível 60)</strong>Dois veículos presos por um cambão saem juntos, numa jogada só. Para isso, os dois precisam de caminho livre e de duas vagas. Cuidado com a última vaga: se só restarem pares, uma vaga não basta.</figcaption></figure>
         </section>
 
         <section class="doc-section">
           <h2>Nosso compromisso de jogo justo</h2>
           <p>Quem conhece jogos de estacionamento por cores sabe o quanto é frustrante encarar fases desenhadas de propósito para travar e forçar compras ou anúncios. No Gate Jam!, desenhamos o jogo a partir do princípio oposto:</p>
           <ul>
-            <li><strong>Todo nível tem solução comprovada:</strong> antes de entrar no jogo, cada fase passa por um verificador automático que comprova existir solução sem nenhuma ajuda extra.</li>
+            <li><strong>Todo nível tem solução comprovada:</strong> antes de entrar no jogo, cada fase passa por um verificador automático que comprova existir solução sem nenhuma ajuda extra. <a class="text-link" href="./como-verificamos-os-niveis.html">Veja como funciona</a>.</li>
             <li><strong>100% determinístico:</strong> a ordem da fila e a posição dos veículos são fixas em cada nível. Repetir uma estratégia dá sempre o mesmo resultado, permitindo aprender com o erro e planejar melhor.</li>
-            <li><strong>Estrela de mérito (★) vs. conclusão com ajuda (✓):</strong> passar uma fase sem usar Desfazer nem Vaga Extra conquista o selo de nível perfeito (<code>★</code>). Se quiser uma folga, você pode usar até 3 usos gratuitos de Desfazer por tentativa ou assistir a um vídeo opcional para abrir +1 vaga naquela tentativa — sempre como opção, nunca como obrigação.</li>
+            <li><strong>Estrela de mérito (★) vs. conclusão com ajuda (✓):</strong> passar uma fase sem usar Desfazer nem Vaga Extra conquista o selo de nível perfeito (<code>★</code>). Se quiser uma folga, você pode usar até 3 usos gratuitos de Desfazer por tentativa ou assistir a um vídeo opcional para abrir +1 vaga naquela tentativa. É sempre opção, nunca obrigação.</li>
             <li><strong>Reinício instantâneo e gratuito:</strong> não existem vidas, barra de energia nem cronômetro para apressar suas jogadas.</li>
           </ul>
         </section>
@@ -130,7 +133,7 @@
       <!-- ENGLISH -->
       <article id="doc-en" hidden>
         <a href="./?lang=en" class="back-link">← Back to Licuri Games</a>
-        <div class="doc-eyebrow">Logic Puzzle · Web, Android &amp; iOS</div>
+        <div class="doc-eyebrow">Logic Puzzle · Web</div>
         <h1 class="doc-title">Gate Jam!</h1>
         <p class="doc-updated">Clear the lot in the right order, open the gate, and board every passenger by color. Over 100 proven-solvable levels.</p>
 
@@ -151,23 +154,26 @@
             <li><strong>Plan your sequence:</strong> if every bay fills up with vehicles that cannot board anyone on the belt, the lot jams. Read the blocking order and keep an eye on upcoming colors in line.</li>
             <li><strong>Colorblind-friendly design:</strong> every color carries its own distinct geometric symbol on both vehicles and passengers, readable in both Day and Night themes.</li>
           </ul>
+          <div class="shots">
+            <figure class="shot"><img src="./assets/jogos/gatejam-dia.webp" width="780" height="1560" loading="lazy" alt="Level 34 in day mode with three vehicles boarding" /><figcaption>Level 34, day mode: three bays taken; the number is how many seats are left</figcaption></figure>
+            <figure class="shot"><img src="./assets/jogos/gatejam-noite.webp" width="780" height="1560" loading="lazy" alt="Level 84 in night mode with a vehicle on its way to the bays" /><figcaption>Level 84, night mode: the next one is already on its way</figcaption></figure>
+          </div>
         </section>
 
         <section class="doc-section">
           <h2>Special mechanics as you progress</h2>
           <p>New twists enter gradually across the campaign to keep puzzles fresh while staying strictly logical:</p>
-          <ul>
-            <li><strong>Containers:</strong> hold a fixed sequence of vehicles inside. When the front vehicle pulls out, the next one slides out of the container automatically.</li>
-            <li><strong>Covered vehicles (?):</strong> arrive draped in a matte cover while blocked. The moment their path clears, the cover lifts to reveal their true color before you ever have to move them.</li>
-            <li><strong>Bicolor vehicles:</strong> vans and buses split into two colors. They occupy a single bay, board passengers of both colors simultaneously, and depart once both halves are full.</li>
-          </ul>
+          <figure class="piece"><img src="./assets/jogos/gatejam-conteiner.webp" width="1080" height="720" loading="lazy" alt="Container with the number 2 on its roof and a yellow car at the door" /><figcaption><strong>Container (from level 11)</strong>Holds a fixed sequence of vehicles. The next one waits at the door; when it leaves, another comes out. The number on the roof tells how many are still inside, but not their colors. Once empty, the container folds into the ground and lets others through.</figcaption></figure>
+          <figure class="piece"><img src="./assets/jogos/gatejam-cobertos.webp" width="1080" height="720" loading="lazy" alt="Two gray vans with question marks among colored vehicles" /><figcaption><strong>Covered vehicle (from level 18)</strong>Stays gray, marked “?”, while something blocks its path. As soon as the path clears, its color shows. You never tap blind: you only lose the chance to plan ahead.</figcaption></figure>
+          <figure class="piece"><img src="./assets/jogos/gatejam-bicolor.webp" width="1080" height="720" loading="lazy" alt="Half purple, half red van in the lot" /><figcaption><strong>Two-color vehicle (from level 34)</strong>Half the seats are one color, half the other. It takes a single bay, but leaves only when both halves are full.</figcaption></figure>
+          <figure class="piece"><img src="./assets/jogos/gatejam-engatados.webp" width="1080" height="720" loading="lazy" alt="Orange car and yellow car joined by a triangular hitch" /><figcaption><strong>Hitched pair (from level 60)</strong>Two vehicles joined by a tow bar leave together, in a single move. Both need a clear path, and the pair needs two bays. Watch the last bay: if only pairs are left, one bay is not enough.</figcaption></figure>
         </section>
 
         <section class="doc-section">
           <h2>Our fair-play pledge</h2>
           <p>Many parking puzzles deliberately rig levels so you hit a wall and feel pressured into paying or watching ads. Gate Jam! is built on the opposite promise:</p>
           <ul>
-            <li><strong>Every level is proven solvable:</strong> before a level is published, an automated solver verifies a complete winning path with zero helpers.</li>
+            <li><strong>Every level is proven solvable:</strong> before a level is published, an automated solver verifies a complete winning path with zero helpers. <a class="text-link" href="./como-verificamos-os-niveis.html?lang=en">See how it works</a>.</li>
             <li><strong>100% deterministic:</strong> vehicle placements and queue order are fixed per level. Repeating a plan always gives the same result, so you can learn and outsmart tough layouts.</li>
             <li><strong>Perfect clear (★) vs. assisted clear (✓):</strong> finishing a level with no Undo and no Extra Slot earns a perfect star (<code>★</code>). Free Undos (3 per attempt) and an optional rewarded video for +1 temporary bay are always optional crutches, never requirements.</li>
             <li><strong>Free instant restarts:</strong> no lives, no energy bars, and no countdown clock rushing your moves.</li>
@@ -179,7 +185,7 @@
           <ul>
             <li><strong>Do I need to install an app?</strong> No. Open <a href="https://gatejam.licurigames.com" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">gatejam.licurigames.com</a> in any modern browser, or add it to your home screen to play full-screen and offline.</li>
             <li><strong>Why are there ads?</strong> Light, occasional ads help keep Gate Jam! free to play. Ads are never required to beat any level.</li>
-            <li><strong>Where is my progress saved?</strong> Locally on your own device—no account or login required. Read our <a href="./privacidade.html?lang=en" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">Privacy Policy</a> for details.</li>
+            <li><strong>Where is my progress saved?</strong> Locally on your own device, with no account or login required. Read our <a href="./privacidade.html?lang=en" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">Privacy Policy</a> for details.</li>
             <li><strong>Found a bug or have feedback?</strong> Reach out directly via our <a href="./suporte.html?lang=en" style="text-decoration:underline; color:var(--licuri-green); font-weight:600;">Support &amp; Contact</a> page.</li>
           </ul>
         </section>
@@ -190,6 +196,7 @@
       <span id="footer-origin">Licuri Games · Salvador, Bahia</span>
       <div class="footer-links">
         <a href="./" id="footer-home">Jogos</a>
+        <a href="./novidades.html" id="footer-news">Novidades</a>
         <a href="./sobre.html" id="footer-about">Sobre</a>
         <a href="./privacidade.html" id="footer-privacy">Política de Privacidade</a>
         <a href="./suporte.html" id="footer-support">Suporte</a>
@@ -219,6 +226,7 @@
         document.getElementById("nav-support").textContent = lang === "en" ? "Support" : "Suporte";
         document.getElementById("footer-origin").textContent = lang === "en" ? "Licuri Games · Salvador, Brazil" : "Licuri Games · Salvador, Bahia";
         document.getElementById("footer-home").textContent = lang === "en" ? "Games" : "Jogos";
+        document.getElementById("footer-news").textContent = lang === "en" ? "What is new" : "Novidades";
         document.getElementById("footer-about").textContent = lang === "en" ? "About" : "Sobre";
         document.getElementById("footer-privacy").textContent = lang === "en" ? "Privacy Policy" : "Política de Privacidade";
         document.getElementById("footer-support").textContent = lang === "en" ? "Support" : "Suporte";

@@ -239,10 +239,11 @@
       footerAbout: "Sobre",
       footerPrivacy: "Política de Privacidade",
       footerSupport: "Suporte",
+      footerNews: "Novidades",
       shelfTitle: "Cartuchos na prateleira",
       shelfKeys: "← → no teclado",
       inConsole: "No console",
-      storesSoon: "App Store · Google Play",
+      storesSoon: "Em produção",
       btnConfirm: "Escolher",
       btnNext: "Próximo",
       backConsole: "← Voltar para o console",
@@ -261,12 +262,13 @@
           num: "01",
           shortLabel: "GATE JAM",
           title: "Gate Jam",
-          meta: "Quebra-cabeça · Web, iOS e Android",
-          platforms: "Web · App Store · Google Play",
+          meta: "Quebra-cabeça · Web",
+          platforms: "Direto no navegador, sem instalar",
           playUrl: "https://gatejam.licurigames.com",
           playCta: "Jogar agora",
           desc: "O pátio está travado e a fila só cresce. Manobre os veículos na ordem certa e embarque cada passageiro pela cor.",
-          cta: "Ver página do Gate Jam",
+          cta: "Guia do Gate Jam",
+          page: "./gatejam.html",
           route: "gatejam",
           hint: "Libere o pátio: três fases, vagas contadas",
           detailLead: "Um quebra-cabeça de lógica sobre organizar um pátio lotado de veículos sem deixar a fila de passageiros travar.",
@@ -282,8 +284,8 @@
           num: "02",
           shortLabel: "OUTWEIGH",
           title: "Outweigh",
-          meta: "Quebra-cabeça · Web, iOS e Android",
-          platforms: "Web · App Store · Google Play",
+          meta: "Quebra-cabeça · Web",
+          platforms: "Direto no navegador, sem instalar",
           playUrl: "https://outweigh.licurigames.com",
           playCta: "Jogar agora",
           desc: "Contrapeso, em bom português. Duas cabines, um cabo e gente para subir e descer: a mais pesada desce e puxa a outra.",
@@ -303,8 +305,8 @@
           num: "03",
           shortLabel: "DOMINÓ",
           title: "Dominó Baiano",
-          meta: "Jogo de mesa 2×2 · iOS e Android",
-          platforms: "App Store · Google Play",
+          meta: "Jogo de mesa 2×2",
+          platforms: "Em produção",
           desc: "O dominó de dupla jogado na Bahia, agora no celular. Partidas 2 contra 2 rápidas, regra fiel e a sensação de bater a pedra na mesa.",
           cta: "Ver página do Dominó",
           route: "domino",
@@ -322,8 +324,8 @@
           num: "04",
           shortLabel: "ELECT",
           title: "elect",
-          meta: "Estratégia · PC e Mobile",
-          platforms: "PC · iOS · Android",
+          meta: "Estratégia",
+          platforms: "Em desenvolvimento",
           desc: "Comande uma campanha eleitoral do zero. Escolha onde investir tempo, verba e alianças para virar o mapa até o dia da votação.",
           cta: "Ver página do elect",
           route: "elect",
@@ -385,10 +387,11 @@
       footerAbout: "About",
       footerPrivacy: "Privacy Policy",
       footerSupport: "Support",
+      footerNews: "What is new",
       shelfTitle: "Cartridges on the shelf",
       shelfKeys: "← → on keyboard",
       inConsole: "Inserted",
-      storesSoon: "App Store · Google Play",
+      storesSoon: "In production",
       btnConfirm: "Select",
       btnNext: "Next",
       backConsole: "← Back to the console",
@@ -407,12 +410,13 @@
           num: "01",
           shortLabel: "GATE JAM",
           title: "Gate Jam",
-          meta: "Puzzle · Web, iOS & Android",
-          platforms: "Web · App Store · Google Play",
+          meta: "Puzzle · Web",
+          platforms: "Right in your browser, no install",
           playUrl: "https://gatejam.licurigames.com",
           playCta: "Play now",
           desc: "The lot is jammed and the line keeps growing. Move vehicles out in the right order and board every passenger by color.",
-          cta: "Open Gate Jam page",
+          cta: "Gate Jam guide",
+          page: "./gatejam.html?lang=en",
           route: "gatejam",
           hint: "Clear the lot: three levels, limited bays",
           detailLead: "A clean logic puzzle about clearing a packed parking lot without jamming the passenger queue.",
@@ -428,8 +432,8 @@
           num: "02",
           shortLabel: "OUTWEIGH",
           title: "Outweigh",
-          meta: "Puzzle · Web, iOS & Android",
-          platforms: "Web · App Store · Google Play",
+          meta: "Puzzle · Web",
+          platforms: "Right in your browser, no install",
           playUrl: "https://outweigh.licurigames.com",
           playCta: "Play now",
           desc: "Two cabins, one cable, and people going both ways: the heavier cabin goes down and pulls the other one up.",
@@ -449,8 +453,8 @@
           num: "03",
           shortLabel: "DOMINO",
           title: "Dominó Baiano",
-          meta: "2×2 Tabletop · iOS & Android",
-          platforms: "App Store · Google Play",
+          meta: "2×2 Tabletop",
+          platforms: "In production",
           desc: "Bahia's beloved 2-on-2 dominoes, built for mobile. Fast partner matches, faithful rules, and the crisp snap of tiles hitting the table.",
           cta: "Open Dominó page",
           route: "domino",
@@ -468,8 +472,8 @@
           num: "04",
           shortLabel: "ELECT",
           title: "elect",
-          meta: "Strategy · PC & Mobile",
-          platforms: "PC · iOS · Android",
+          meta: "Strategy",
+          platforms: "In development",
           desc: "Run an election campaign from scratch. Decide where to spend time, budget, and alliances to flip the map before election day.",
           cta: "Open elect page",
           route: "elect",
@@ -790,9 +794,10 @@
                   <span>${cur.playCta}</span>
                   <span aria-hidden="true">→</span>
                 </a>
+                ${cur.page ? `<a class="secondary-cta" href="${cur.page}">${cur.cta}</a>` : `
                 <button type="button" class="secondary-cta" data-nav="${cur.route}">
                   <span>${cur.cta}</span>
-                </button>
+                </button>`}
               ` : `
                 <button type="button" class="primary-cta" data-nav="${cur.route}">
                   <span>${cur.cta}</span>
@@ -1203,6 +1208,8 @@
     document.querySelectorAll(".lang-toggle button").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
+
+    document.getElementById("home-more").hidden = state.route !== "home";
 
     LicuriMini.unmount();
     const mainEl = document.getElementById("app-main");
